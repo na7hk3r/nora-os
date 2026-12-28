@@ -554,7 +554,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
               </p>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-lighter">
                 <div
-                  className="h-1.5 rounded-full bg-linear-to-r from-accent to-accent-light transition-all duration-500"
+                  className="h-1.5 bg-accent transition-all duration-500"
                   style={{ width: `${noriProgress.percent}%` }}
                 />
               </div>

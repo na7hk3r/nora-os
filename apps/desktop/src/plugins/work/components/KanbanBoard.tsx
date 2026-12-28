@@ -906,7 +906,7 @@ export function KanbanBoard() {
                   ) : (
                     <>
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className={`h-2 w-2 rounded-full ${isDone ? 'bg-success/80 shadow-[0_0_6px_1px_rgba(34,197,94,0.45)]' : 'bg-accent/70 shadow-[0_0_6px_1px_rgba(249,115,22,0.42)]'}`} />
+                        <span className={`h-2 w-2 rounded-full ${isDone ? 'bg-success/80' : 'bg-accent/70'}`} />
                         <h4 className="text-sm font-semibold truncate">{col.name}</h4>
                         {isDone && (
                           <span className="rounded-full bg-success/15 px-1.5 py-0.5 text-micro font-semibold uppercase tracking-wide text-success" title="Columna marcada como Completada">

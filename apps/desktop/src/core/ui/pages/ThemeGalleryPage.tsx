@@ -120,17 +120,17 @@ export function ThemeGalleryPage() {
                   : 'border-border hover:border-accent/50'
               }`}
             >
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-sm font-semibold">{t.label}</h2>
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="truncate text-sm font-semibold">{t.label}</h2>
                   <p className="text-xs text-muted line-clamp-1">{t.description}</p>
                 </div>
                 {isActive ? (
-                  <span className="flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 text-caption font-medium text-accent-light">
+                  <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-accent/15 px-2 py-0.5 text-caption font-medium text-accent-light">
                     <Check size={12} /> Activo
                   </span>
                 ) : isHovered ? (
-                  <span className="flex items-center gap-1 rounded-full bg-surface px-2 py-0.5 text-caption text-muted">
+                  <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-surface px-2 py-0.5 text-caption text-muted">
                     <Eye size={12} /> Preview
                   </span>
                 ) : null}

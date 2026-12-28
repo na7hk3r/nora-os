@@ -101,9 +101,8 @@ export function BrandIcon({
     flexShrink: 0,
     padding: pad,
     background: '#fbf7ee', // crema neutral; los iconos son ilustrativos sobre papel
-    borderRadius: 16,
-    border: '1px solid rgba(0,0,0,0.08)',
-    boxShadow: '0 1px 2px rgba(0,0,0,0.06)',
+    borderRadius: 0,
+    border: '1px solid rgb(var(--color-border))',
     ...style,
   }
   return (

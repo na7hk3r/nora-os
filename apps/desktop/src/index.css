@@ -10,13 +10,45 @@
 /* ========== THEME — migrado desde tailwind.config.ts (v3 → v4 @theme) ========== */
 @theme {
   /**
-   * Display: stack geométrico de sistema. La identidad oficial pide
-   * "Nora Sans" (custom no pública) y como sustituto Space Grotesk; la
-   * CSP del app no permite cargar fuentes externas, así que se prioriza
-   * un fallback geométrico con letras como Inter Display / SF Pro Display.
+   * Tipografía Omarchy: el escritorio usa una única fuente monospace
+   * (JetBrainsMono Nerd Font en el tema actual) y las apps nativas la heredan
+   * en toda la UI. La CSP no permite fuentes externas: si la fuente del
+   * escritorio no está instalada, cae a ui-monospace del sistema.
    */
-  --font-display: 'Inter Display', 'SF Pro Display', 'Inter', '-apple-system',
-    'BlinkMacSystemFont', 'Segoe UI', 'system-ui', 'sans-serif';
+  --font-sans: 'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono',
+    'IosevkaTerm Nerd Font', 'IosevkaTerm NF', ui-monospace, 'Cascadia Mono',
+    'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-display: 'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono',
+    'IosevkaTerm Nerd Font', 'IosevkaTerm NF', ui-monospace, 'Cascadia Mono',
+    'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Esquinas rectas, como las ventanas de Omarchy (Hyprland rounding = 0). */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  /* Superficies planas: sin sombras ni blur de vidrio. */
+  --shadow-2xs: 0 0 0 0 transparent;
+  --shadow-xs: 0 0 0 0 transparent;
+  --shadow-sm: 0 0 0 0 transparent;
+  --shadow-md: 0 0 0 0 transparent;
+  --shadow-lg: 0 0 0 0 transparent;
+  --shadow-xl: 0 0 0 0 transparent;
+  --shadow-2xl: 0 0 0 0 transparent;
+  --shadow: 0 0 0 0 transparent;
+  --blur-xs: 0px;
+  --blur-sm: 0px;
+  --blur-md: 0px;
+  --blur-lg: 0px;
+  --blur-xl: 0px;
+  --blur-2xl: 0px;
+  --blur-3xl: 0px;
+  --blur: 0px;
 
   /* Colores estáticos (no temáticos) */
   --color-success: #22c55e;
@@ -174,34 +206,72 @@
   --color-foreground: rgb(var(--color-text));
 }
 
-/* ========== DESIGN TOKENS — TEMA DEFAULT (Nora OS — identidad oficial)
- * Paleta de marca: Cosmic Purple #6A39F6, Nebula Lavender #DEBFD8,
- * Deep Space Gray #1B1B1F, Polar White con tinte lila.
- * Ver visual-id/ para la guia completa.
+/* ========== DESIGN TOKENS — TEMA DEFAULT (Omarchy — tema actual Greek Noir)
+ * Paleta tomada de ~/.local/state/omarchy/current/theme/colors.toml:
+ * accent #F25623, background #171717, foreground #CCD0CF, muted #7d837d,
+ * selection #2a2a2a, darker_background #101010, lighter_background #222222.
+ * Las apps nativas de Omarchy heredan esos colores y el fondo es plano.
  * ========== */
 :root,
 [data-theme="default"] {
   /* Backgrounds — RGB para compatibilidad con opacidades Tailwind */
+  --color-base:             16 16 16;      /* darker_background #101010 */
+  --color-surface:          23 23 23;      /* background #171717 */
+  --color-surface-light:    34 34 34;      /* lighter_background #222222 */
+  --color-surface-lighter:  42 42 42;      /* selection #2a2a2a */
+
+  /* Accent — tema Omarchy (naranja Greek Noir) */
+  --color-accent:           242 86 35;     /* #F25623 */
+  --color-accent-light:     240 145 58;    /* orange #f0913a */
+
+  /* Typography */
+  --color-text:             204 208 207;   /* foreground #CCD0CF */
+  --color-muted:            125 131 125;   /* muted #7d837d */
+
+  /* Border */
+  --color-border:           58 58 58;
+
+  /* Fondo plano — sin gradiente decorativo */
+  --bg-gradient: #101010;
+
+  /* Chart (vars de CSS para Recharts) */
+  --chart-grid:           #2a2a2a;
+  --chart-axis:           #7d837d;
+  --chart-tooltip-bg:     #171717;
+  --chart-tooltip-border: #3a3a3a;
+  --chart-weight:         #f25623;
+  --chart-meal-good:      #88a57d;
+  --chart-meal-warn:      #f0913a;
+  --chart-meal-bad:       #f56e0f;
+  --chart-smoking:        #f0913a;
+
+  /* Scrollbars */
+  --scrollbar-size:        6px;
+  --scrollbar-thumb:       #3a3a3a;
+  --scrollbar-thumb-hover: #f25623;
+  --scrollbar-track:       transparent;
+}
+
+/* ========== TEMA: OBSIDIAN (ex default — Cosmic Purple) ==========
+ * Paleta de marca anterior: Cosmic Purple #6A39F6, Nebula Lavender #DEBFD8,
+ * Deep Space Gray #1B1B1F. Se conserva como opción de galería.
+ */
+[data-theme="obsidian"] {
   --color-base:             11 11 18;      /* Deep Space casi negro */
   --color-surface:          27 27 31;      /* Deep Space Gray #1B1B1F */
   --color-surface-light:    38 38 46;
   --color-surface-lighter:  54 54 64;
 
-  /* Accent — Cosmic Purple + Nebula Lavender */
   --color-accent:           106 57 246;    /* #6A39F6 */
   --color-accent-light:     222 191 216;   /* #DEBFD8 */
 
-  /* Typography */
   --color-text:             245 244 255;   /* Polar White con tinte lila */
   --color-muted:            168 162 196;   /* Lavanda apagada */
 
-  /* Border */
   --color-border:           60 55 90;
 
-  /* Gradient del fondo principal — nebulosa cósmica */
-  --bg-gradient: radial-gradient(circle at top left, #1d0e3d 0%, #110a24 42%, #07060d 100%);
+  --bg-gradient: #0b0b12;
 
-  /* Chart (vars de CSS para Recharts) */
   --chart-grid:           #3c3760;
   --chart-axis:           #a8a2c4;
   --chart-tooltip-bg:     #1b1b1f;
@@ -212,7 +282,6 @@
   --chart-meal-bad:       #ef4444;
   --chart-smoking:        #f97316;
 
-  /* Scrollbars */
   --scrollbar-size:        6px;
   --scrollbar-thumb:       #3c3760;
   --scrollbar-thumb-hover: #6a39f6;
@@ -239,7 +308,7 @@
   --color-muted:            96 78 60;      /* #604e3c — sage-arena tostada (≈6.5:1 sobre crema) */
   --color-border:           218 204 178;   /* #dacc b2 — borde definido sin ser duro */
 
-  --bg-gradient: radial-gradient(circle at top left, #f7ecd6 0%, #fbf6ea 45%, #fffcf5 100%);
+  --bg-gradient: #fbf7ee;
 
   --chart-grid:           #eae0ce;
   --chart-axis:           #8e806d;
@@ -309,7 +378,7 @@
   --color-muted:            140 120 200;   /* #8c78c8 */
   --color-border:           60 20 120;     /* #3c1478 */
 
-  --bg-gradient: radial-gradient(circle at top left, #1a0040 0%, #080015 42%, #03000c 100%);
+  --bg-gradient: #03000c;
 
   --chart-grid:           #3c1478;
   --chart-axis:           #8c78c8;
@@ -332,7 +401,7 @@
   --color-muted:            125 155 195;   /* #7d9bc3 */
   --color-border:           44 62 100;     /* #2c3e64 */
 
-  --bg-gradient: radial-gradient(circle at top left, #1a2d55 0%, #0d1830 42%, #080e1a 100%);
+  --bg-gradient: #0a0e19;
 
   --chart-grid:           #2c3e64;
   --chart-axis:           #7d9bc3;
@@ -355,7 +424,7 @@
   --color-muted:            110 170 125;   /* #6eaa7d */
   --color-border:           30 65 40;      /* #1e4128 */
 
-  --bg-gradient: radial-gradient(circle at top left, #0a2d14 0%, #06180a 42%, #030c05 100%);
+  --bg-gradient: #040a06;
 
   --chart-grid:           #1e4128;
   --chart-axis:           #6eaa7d;
@@ -383,7 +452,7 @@
   --color-muted:            142 153 175;   /* #8e99af */
   --color-border:           67 76 94;      /* #434c5e */
 
-  --bg-gradient: radial-gradient(circle at top left, #3b4252 0%, #2e3440 45%, #242933 100%);
+  --bg-gradient: #242933;
 
   --chart-grid:           #434c5e;
   --chart-axis:           #8e99af;
@@ -411,7 +480,7 @@
   --color-muted:            166 173 200;   /* #a6adc8 — subtext */
   --color-border:           69 71 90;      /* #45475a */
 
-  --bg-gradient: radial-gradient(circle at top left, #313244 0%, #1e1e2e 45%, #181825 100%);
+  --bg-gradient: #181825;
 
   --chart-grid:           #45475a;
   --chart-axis:           #a6adc8;
@@ -439,7 +508,7 @@
   --color-muted:            148 148 148;   /* #949494 */
   --color-border:           58 58 58;      /* #3a3a3a */
 
-  --bg-gradient: radial-gradient(circle at top left, #2a2a2a 0%, #1a1a1a 45%, #0e0e0e 100%);
+  --bg-gradient: #121212;
 
   --chart-grid:           #3a3a3a;
   --chart-axis:           #949494;
@@ -454,12 +523,25 @@ html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #1e1e2e;
+  background: rgb(var(--color-base));
   /* Color base heredable. Usamos el token por tema (--color-text) en vez de un
    * valor fijo para que los textos sin clase explícita (p.ej. el h2 de
    * CollapsibleSection) hereden el color correcto en cada tema, claro en los
    * oscuros y marrón profundo en light. */
   color: rgb(var(--color-text));
+}
+
+/* Selección de texto con el acento del tema (Omarchy selection). */
+::selection {
+  background: rgb(var(--color-accent) / 0.35);
+  color: rgb(var(--color-text));
+}
+
+/* Sobre el acento va texto oscuro (accentForeground de Omarchy): blanco
+ * sobre #F25623 no llega a AA; #101010 sí. */
+[data-theme="default"] [class~="bg-accent"][class~="text-white"],
+[data-theme="default"] [class~="bg-accent-light"][class~="text-white"] {
+  color: rgb(16 16 16) !important;
 }
 
 /* ========== SCROLLBARS GLOBALES ========== */
@@ -612,7 +694,7 @@ video {
   align-items: center;
   gap: 0.25rem;
   border: 1px solid rgb(var(--color-border) / 0.72);
-  border-radius: 0.625rem;
+  border-radius: 0;
   background: rgb(var(--color-surface-light) / 0.6);
   padding: 0.25rem;
 }
@@ -623,7 +705,7 @@ video {
   min-width: 0;
   align-items: center;
   gap: 0.4rem;
-  border-radius: 0.45rem;
+  border-radius: 0;
   padding: 0 0.65rem;
   color: rgb(var(--color-muted));
   font-size: 0.75rem;
@@ -654,7 +736,7 @@ video {
   min-width: 0;
   overflow: hidden;
   border: 1px solid rgb(var(--color-border) / 0.72);
-  border-radius: 0.75rem;
+  border-radius: 0;
   background: rgb(var(--color-surface-light) / 0.58);
 }
 
@@ -666,9 +748,8 @@ video {
   overflow-x: auto;
   overflow-y: hidden;
   border: 1px solid rgb(var(--color-border) / 0.78);
-  border-radius: 0.75rem;
+  border-radius: 0;
   background: rgb(var(--color-surface-light) / 0.76);
-  box-shadow: 0 18px 60px rgb(0 0 0 / 0.18);
 }
 
 .workspace-editor-sidebar {
@@ -811,11 +892,11 @@ video {
   }
 }
 
-/* Focus ring premium */
+/* Focus ring: acento del tema y esquinas rectas (Omarchy) */
 *:focus-visible {
-  outline: 2px solid #7c3aed;
+  outline: 2px solid rgb(var(--color-accent));
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 /* Inputs y botones con transición suave */
@@ -829,24 +910,22 @@ textarea {
 
 /* ========== UTILIDADES REUTILIZABLES ========== */
 
-/* Tarjeta interactiva con efecto lift */
+/* Tarjeta interactiva plana: el hover marca borde, sin lift ni sombra */
 .card-interactive {
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 .card-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(124, 58, 237, 0.12);
+  border-color: rgb(var(--color-accent) / 0.5);
 }
 
-/* Glow en acento */
+/* Acento plano: anillo de 1px, sin glow */
 .glow-accent {
-  box-shadow: 0 0 8px 1px rgba(124, 58, 237, 0.45);
+  box-shadow: 0 0 0 1px rgb(var(--color-accent) / 0.6);
 }
 
 /* Barra de progreso animada */
 .progress-bar-fill {
   transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 0 6px 1px rgba(124, 58, 237, 0.5);
 }
 
 /* Scrollbar horizontal delgada para kanban */
@@ -854,15 +933,15 @@ textarea {
   height: 4px;
 }
 .scrollbar-kanban::-webkit-scrollbar-track {
-  background: #1e1e2e;
-  border-radius: 99px;
+  background: transparent;
+  border-radius: 0;
 }
 .scrollbar-kanban::-webkit-scrollbar-thumb {
-  background: #3b3b56;
-  border-radius: 99px;
+  background: var(--scrollbar-thumb);
+  border-radius: 0;
 }
 .scrollbar-kanban::-webkit-scrollbar-thumb:hover {
-  background: #7c3aed;
+  background: var(--scrollbar-thumb-hover);
 }
 
 .work-kanban-column {
@@ -873,7 +952,7 @@ textarea {
 
 .work-kanban-card-list {
   scrollbar-width: thin;
-  scrollbar-color: #3b3b56 transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 .work-kanban-card-list::-webkit-scrollbar {
@@ -885,12 +964,12 @@ textarea {
 }
 
 .work-kanban-card-list::-webkit-scrollbar-thumb {
-  background: #3b3b56;
-  border-radius: 99px;
+  background: var(--scrollbar-thumb);
+  border-radius: 0;
 }
 
 .work-kanban-card-list::-webkit-scrollbar-thumb:hover {
-  background: #7c3aed;
+  background: var(--scrollbar-thumb-hover);
 }
 
 @media (min-width: 1536px) {
@@ -1008,8 +1087,8 @@ textarea {
   display: inline-block;
   width: 8px;
   height: 14px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #f5c542, #7c3aed);
+  border-radius: 0;
+  background: rgb(var(--color-accent));
   animation-name: confetti-fall;
   animation-timing-function: ease-in;
   animation-iteration-count: 1;
@@ -1029,61 +1108,27 @@ textarea {
 
 .plugin-shell {
   position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 20px;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 0;
+  background: rgb(var(--color-surface));
   padding: 18px;
   animation: plugin-enter 0.45s ease-out both;
 }
 
-.plugin-shell::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: 0;
-  border-radius: 20px;
-  opacity: 0.95;
-}
-
-.plugin-shell > * {
-  position: relative;
-  z-index: 1;
-}
-
-.plugin-shell-fitness {
-  background:
-    radial-gradient(circle at 12% 12%, rgba(16, 185, 129, 0.2) 0%, transparent 42%),
-    radial-gradient(circle at 88% 10%, rgba(45, 212, 191, 0.14) 0%, transparent 38%),
-    linear-gradient(180deg, rgba(10, 25, 20, 0.84) 0%, rgba(8, 18, 17, 0.78) 100%);
-}
-
-.plugin-shell-fitness::before {
-  background: linear-gradient(120deg, rgba(16, 185, 129, 0.22), rgba(45, 212, 191, 0.1), rgba(16, 185, 129, 0.06));
-}
-
+.plugin-shell-fitness,
 .plugin-shell-work {
-  background:
-    radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.2) 0%, transparent 40%),
-    radial-gradient(circle at 85% 12%, rgba(96, 165, 250, 0.14) 0%, transparent 36%),
-    linear-gradient(180deg, rgba(8, 16, 32, 0.84) 0%, rgba(10, 14, 26, 0.78) 100%);
-}
-
-.plugin-shell-work::before {
-  background: linear-gradient(120deg, rgba(56, 189, 248, 0.22), rgba(59, 130, 246, 0.12), rgba(14, 165, 233, 0.05));
+  background: rgb(var(--color-surface));
 }
 
 .plugin-panel {
-  border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: linear-gradient(180deg, rgba(20, 28, 44, 0.72) 0%, rgba(14, 20, 34, 0.62) 100%);
-  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.32);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 0;
+  border: 1px solid rgb(var(--color-border));
+  background: rgb(var(--color-surface));
+  transition: border-color 0.15s ease;
 }
 
 .plugin-panel:hover {
-  transform: translateY(-2px);
-  border-color: rgba(148, 163, 184, 0.34);
-  box-shadow: 0 16px 34px rgba(2, 6, 23, 0.4);
+  border-color: rgb(var(--color-accent) / 0.5);
 }
 
 /* ========== FADE IN ANIMATIONS ========== */
@@ -1164,73 +1209,6 @@ textarea {
   outline-color: #22c55e;
 }
 
-/* ========== TEMA LIGHT — overrides de superficies con gradientes oscuros ========== */
-
-/* Sombras suaves cálidas (en lugar de negros profundos) */
-[data-theme="light"] .card-interactive:hover {
-  box-shadow:
-    0 6px 18px rgba(62, 51, 40, 0.06),
-    0 2px 6px rgba(217, 119, 87, 0.08);
-}
-
-[data-theme="light"] .glow-accent {
-  box-shadow: 0 0 10px 1px rgba(217, 119, 87, 0.28);
-}
-
-[data-theme="light"] .progress-bar-fill {
-  box-shadow: 0 0 6px 1px rgba(217, 119, 87, 0.32);
-}
-
-[data-theme="light"] .scrollbar-kanban::-webkit-scrollbar-track {
-  background: #f3ecdd;
-}
-[data-theme="light"] .scrollbar-kanban::-webkit-scrollbar-thumb {
-  background: #d6c8ae;
-}
-[data-theme="light"] .scrollbar-kanban::-webkit-scrollbar-thumb:hover {
-  background: #d97757;
-}
-[data-theme="light"] .work-kanban-card-list {
-  scrollbar-color: #d6c8ae transparent;
-}
-[data-theme="light"] .work-kanban-card-list::-webkit-scrollbar-thumb {
-  background: #d6c8ae;
-}
-[data-theme="light"] .work-kanban-card-list::-webkit-scrollbar-thumb:hover {
-  background: #d97757;
-}
-
-/* Plugin shells: cremas con tints sage (fitness) y arena-azul polvo (work) */
-[data-theme="light"] .plugin-shell {
-  border-color: rgba(142, 128, 109, 0.18);
-}
-
-[data-theme="light"] .plugin-shell-fitness {
-  background:
-    radial-gradient(circle at 12% 12%, rgba(138, 171, 126, 0.22) 0%, transparent 44%),
-    radial-gradient(circle at 88% 10%, rgba(180, 205, 170, 0.18) 0%, transparent 40%),
-    linear-gradient(180deg, rgba(247, 242, 228, 0.92) 0%, rgba(243, 236, 221, 0.88) 100%);
-}
-[data-theme="light"] .plugin-shell-fitness::before {
-  background: linear-gradient(120deg, rgba(138, 171, 126, 0.18), rgba(199, 215, 184, 0.1), rgba(138, 171, 126, 0.04));
-}
-
-[data-theme="light"] .plugin-shell-work {
-  background:
-    radial-gradient(circle at 15% 15%, rgba(184, 196, 215, 0.28) 0%, transparent 42%),
-    radial-gradient(circle at 85% 12%, rgba(213, 197, 175, 0.22) 0%, transparent 38%),
-    linear-gradient(180deg, rgba(250, 245, 234, 0.94) 0%, rgba(243, 236, 221, 0.88) 100%);
-}
-[data-theme="light"] .plugin-shell-work::before {
-  background: linear-gradient(120deg, rgba(184, 196, 215, 0.22), rgba(213, 197, 175, 0.14), rgba(184, 196, 215, 0.05));
-}
-
-[data-theme="light"] .plugin-panel {
-  border-color: rgba(142, 128, 109, 0.18);
-  background: linear-gradient(180deg, rgba(255, 252, 245, 0.85) 0%, rgba(247, 242, 228, 0.78) 100%);
-  box-shadow: 0 8px 22px rgba(62, 51, 40, 0.05);
-}
-[data-theme="light"] .plugin-panel:hover {
-  border-color: rgba(217, 119, 87, 0.32);
-  box-shadow: 0 12px 26px rgba(62, 51, 40, 0.08);
-}
+/* ========== TEMA LIGHT — overrides de superficies ==========
+ * Las superficies y sombras ya salen de tokens por tema; no hace falta
+ * duplicar gradientes ni sombras acá. */

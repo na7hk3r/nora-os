@@ -215,11 +215,8 @@ export function AuthScreen() {
   }
 
   return (
-    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_top_left,_#1d0e3d_0%,_#110a24_42%,_#07060d_100%)] px-4 text-white">
-      {/* Decoración de marca: aura cosmic purple coherente con identidad oficial. */}
-      <div className="pointer-events-none absolute -left-32 top-1/4 h-[480px] w-[480px] rounded-full bg-accent/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-accent-light/10 blur-3xl" />
-      <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-surface-light/80 p-6 shadow-2xl backdrop-blur">
+    <div className="flex min-h-dvh items-center justify-center bg-base px-4 text-foreground">
+      <div className="w-full max-w-md border border-border bg-surface p-6">
         <div className="mb-5 flex flex-col items-center text-center">
           {/* Logo oficial Nora OS - ver visual-id/. */}
           <NoraLogoMark size={64} glow className="mb-3 text-foreground/80" />

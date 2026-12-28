@@ -43,13 +43,10 @@ export function UnlockScreen({ onUnlocked }: UnlockScreenProps) {
   }
 
   return (
-    <div className="relative flex h-dvh items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_top_left,_#1d0e3d_0%,_#110a24_42%,_#07060d_100%)] text-white">
-      {/* Aura de marca — identidad oficial Nora OS. */}
-      <div className="pointer-events-none absolute -left-32 top-1/4 h-[480px] w-[480px] rounded-full bg-accent/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-accent-light/10 blur-3xl" />
+    <div className="flex h-dvh items-center justify-center bg-base px-4 text-foreground">
       <form
         onSubmit={submit}
-        className="relative w-full max-w-md rounded-2xl border border-white/10 bg-surface-light/80 p-8 shadow-2xl backdrop-blur"
+        className="w-full max-w-md border border-border bg-surface p-8"
       >
         <div className="mb-4 flex flex-col items-center text-center">
           {/* Logo oficial Nora OS - ver visual-id/. */}

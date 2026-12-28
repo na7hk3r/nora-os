@@ -95,9 +95,9 @@ export class GlobalErrorBoundary extends Component<Props, State> {
     return (
       <div
         role="alert"
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-[radial-gradient(circle_at_top,_#3b1518_0%,_#161018_55%,_#070708_100%)] p-6 text-white"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-base p-6 text-foreground"
       >
-        <div className="w-full max-w-lg rounded-2xl border border-red-500/30 bg-surface-light/90 p-7 shadow-2xl backdrop-blur">
+        <div className="w-full max-w-lg border border-red-500/40 bg-surface p-7">
           <div className="flex items-center gap-2 text-red-300">
             <AlertOctagon size={20} />
             <p className="text-xs uppercase tracking-eyebrow">Error inesperado</p>

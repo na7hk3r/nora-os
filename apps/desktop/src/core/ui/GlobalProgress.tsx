@@ -136,7 +136,7 @@ export function GlobalProgress() {
               <div className="flex items-center gap-3">
                 <div className="relative h-3 min-w-0 flex-1 overflow-hidden rounded-full bg-surface">
                   <div
-                    className="progress-bar-fill h-3 rounded-full bg-linear-to-r from-accent via-violet-400 to-accent-light transition-all duration-500"
+                    className="progress-bar-fill h-3 bg-accent transition-all duration-500"
                     style={{ width: `${progress.percent}%` }}
                   >
                     <span className="absolute inset-0 progress-shimmer" />
@@ -315,7 +315,7 @@ export function GlobalProgress() {
                       <div className="mt-2 space-y-1">
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-lighter">
                           <div
-                            className="h-1.5 rounded-full bg-linear-to-r from-warning to-xp-gold transition-all duration-500"
+                            className="h-1.5 bg-warning transition-all duration-500"
                             style={{ width: `${achievementProgress.percent}%` }}
                           />
                         </div>

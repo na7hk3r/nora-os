@@ -19,7 +19,13 @@ export interface ThemeOption {
 export const THEMES: ThemeOption[] = [
   {
     value: 'default',
-    label: 'Default · Obsidian',
+    label: 'Omarchy',
+    description: 'Tema actual del escritorio — plano, monoespaciado, esquinas rectas',
+    swatch: { bg: '#101010', surface: '#171717', accent: '#f25623', text: '#ccd0cf' },
+  },
+  {
+    value: 'obsidian',
+    label: 'Obsidian',
     description: 'Dark clásico — purples y slate',
     swatch: { bg: '#070d14', surface: '#1e1e2e', accent: '#7c3aed', text: '#e2e8f0' },
   },
