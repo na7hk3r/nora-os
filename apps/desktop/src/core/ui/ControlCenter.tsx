@@ -16,6 +16,7 @@ import { TagsSection } from './control/TagsSection'
 import { CollapsibleSection } from './control/CollapsibleSection'
 import { BrandIcon } from './components/BrandIcon'
 import { NoraLogoMark } from './components/NoraLogo'
+import { PwaInstallButton } from './components/PwaInstallButton'
 import { AuditPanel } from './AuditPanel'
 import { useAuditStore } from '@core/audit/store'
 import { resolveI18nString, useI18n } from '@core/i18n'
@@ -631,6 +632,9 @@ export function ControlCenter() {
                 className="h-4 w-4 shrink-0"
               />
             </div>
+
+            {/* Instalar como PWA (solo web) */}
+            <PwaInstallButton variant="row" />
 
             {/* Temas */}
             <div className="rounded-lg border border-border bg-surface px-4 py-3">

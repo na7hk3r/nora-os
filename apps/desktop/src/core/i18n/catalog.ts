@@ -232,6 +232,15 @@ export interface AppCopy {
     categories: Record<string, string>
     complexity: Record<string, string>
   }
+  pwa: {
+    install: string
+    installed: string
+    failed: string
+    installTitle: string
+    installDescription: string
+    installIosSteps: string
+    installMacSteps: string
+  }
   staticText: Record<string, string>
 }
 
@@ -660,6 +669,15 @@ export const copy: Record<AppLanguage, AppCopy> = {
     planner: {
       categories: {},
       complexity: {},
+    },
+    pwa: {
+      install: 'Instalar app',
+      installed: 'Nora OS se instaló como app.',
+      failed: 'No se pudo abrir el diálogo de instalación.',
+      installTitle: 'Instalar Nora OS como app',
+      installDescription: 'Se abre en su propia ventana, con acceso directo y sin la barra del navegador.',
+      installIosSteps: 'En Safari tocá Compartir y elegí “Agregar a pantalla de inicio”.',
+      installMacSteps: 'En Safari elegí Archivo → Agregar al Dock.',
     },
     staticText: {},
   },
@@ -1114,6 +1132,15 @@ export const copy: Record<AppLanguage, AppCopy> = {
         media: 'Medium',
         alta: 'High',
       },
+    },
+    pwa: {
+      install: 'Install app',
+      installed: 'Nora OS was installed as an app.',
+      failed: 'Could not open the install dialog.',
+      installTitle: 'Install Nora OS as an app',
+      installDescription: 'Opens in its own window, with a shortcut and no browser bar.',
+      installIosSteps: 'In Safari tap Share and choose “Add to Home Screen”.',
+      installMacSteps: 'In Safari choose File → Add to Dock.',
     },
     staticText: {
       Dashboard: 'Dashboard',

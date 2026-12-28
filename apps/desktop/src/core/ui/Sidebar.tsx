@@ -46,6 +46,7 @@ import { NoraLogoMark } from './components/NoraLogo'
 import { NoriSprite } from './components/NoriSprite'
 import { SystemSuggestions } from './SystemSuggestions'
 import { FeedbackLauncher } from './FeedbackLauncher'
+import { PwaInstallButton } from './components/PwaInstallButton'
 import { normalizeWorkspacePath } from './workspaceRoutes'
 import { useWorkspaceLayout } from './WorkspaceLayoutContext'
 import { resolveI18nString, useI18n } from '@core/i18n'
@@ -597,7 +598,10 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
       {/* Footer */}
       <div className="shrink-0 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] text-center text-xs text-muted">
         {sidebarCollapsed ? (
-          <FeedbackLauncher collapsed />
+          <div className="flex flex-col items-center gap-1">
+            <PwaInstallButton collapsed />
+            <FeedbackLauncher collapsed />
+          </div>
         ) : (
           <div className="space-y-2">
             <div className="flex items-center gap-2">
@@ -625,6 +629,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
                 <LogOut size={14} />
               </button>
             </div>
+            <PwaInstallButton />
             <FeedbackLauncher />
             <WorkspaceNavLink
               to="/shortcuts"

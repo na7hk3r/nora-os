@@ -5,7 +5,12 @@ import { App } from '@/App'
 import { I18nProvider } from '@core/i18n'
 import { NoraLogoMark } from '@core/ui/components/NoraLogo'
 import { initBridges } from './bridge/bootstrap'
+import { initPwaInstallCapture } from '@core/ui/pwaInstall'
 import '@/index.css'
+
+// Captura `beforeinstallprompt` antes de que arranque el boot (sql.js tarda),
+// para que el botón "Instalar app" no pierda el evento.
+initPwaInstallCapture()
 
 function registerServiceWorker() {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
