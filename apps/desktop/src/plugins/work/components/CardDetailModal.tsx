@@ -183,10 +183,10 @@ export function CardDetailModal({ card, onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label="Detalle de tarea"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fade-in"
+      className="om-scrim fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fade-in"
       onClick={(e) => e.target === overlayRef.current && onClose()}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-border bg-surface shadow-2xl flex flex-col max-h-[80vh]">
+      <div className="om-frame flex max-h-[80vh] w-full max-w-lg flex-col">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <span className="text-xs uppercase tracking-widest text-muted">Detalle de tarea</span>

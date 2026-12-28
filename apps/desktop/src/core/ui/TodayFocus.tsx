@@ -240,7 +240,7 @@ export function TodayFocus() {
   }
 
   return (
-    <section className={`min-w-0 rounded-xl border border-border bg-surface-light/90 ${collapsed ? 'p-3' : 'p-4'}`}>
+    <section className={`min-w-0 border border-foreground/15 bg-surface ${collapsed ? 'p-3' : 'p-4'}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface">
@@ -501,7 +501,7 @@ function TaskGroup({
             <button
               key={task.id}
               onClick={() => onOpen(task)}
-              className="flex w-full min-w-0 flex-col items-stretch gap-2 rounded-xl border border-border bg-surface/70 px-3 py-2.5 text-left transition-all hover:border-accent/40 hover:bg-surface"
+              className="om-list-item flex w-full min-w-0 flex-col items-stretch gap-2 border border-foreground/15 bg-surface px-3 py-2.5 text-left hover:border-cursor/48"
             >
               <div className="min-w-0 flex-1">
                 <div className="mb-1 flex flex-wrap items-center gap-1.5">

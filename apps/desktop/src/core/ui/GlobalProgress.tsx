@@ -413,11 +413,11 @@ function NoriEvolutionsDialog({
       role="dialog"
       aria-modal="true"
       aria-label={language === 'en' ? 'Nori evolutions' : 'Evoluciones de Nori'}
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+      className="om-scrim fixed inset-0 z-[70] flex items-center justify-center p-4"
       onClick={onClose}
     >
       <section
-        className="max-h-[88vh] w-[min(760px,94vw)] overflow-hidden rounded-2xl border border-border bg-surface-light/95 shadow-2xl"
+        className="om-frame max-h-[88vh] w-[min(760px,94vw)] overflow-hidden"
         onClick={(event) => event.stopPropagation()}
       >
         <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">

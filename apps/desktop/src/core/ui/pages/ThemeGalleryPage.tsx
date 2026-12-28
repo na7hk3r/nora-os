@@ -114,10 +114,10 @@ export function ThemeGalleryPage() {
                 setHovered(null)
                 document.documentElement.setAttribute('data-theme', active)
               }}
-              className={`group relative flex flex-col gap-3 rounded-2xl border bg-surface-light/85 p-4 text-left transition-all ${
+              className={`om-list-item group relative flex flex-col gap-3 p-4 text-left ${
                 isActive
-                  ? 'border-accent ring-2 ring-accent/40'
-                  : 'border-border hover:border-accent/50'
+                  ? 'border-accent/88 bg-accent/10'
+                  : 'border-foreground/15 bg-surface'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
@@ -126,11 +126,11 @@ export function ThemeGalleryPage() {
                   <p className="text-xs text-muted line-clamp-1">{t.description}</p>
                 </div>
                 {isActive ? (
-                  <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-accent/15 px-2 py-0.5 text-caption font-medium text-accent-light">
+                  <span className="flex shrink-0 items-center gap-1 whitespace-nowrap border border-accent/60 bg-accent/15 px-2 py-0.5 text-caption font-medium text-accent">
                     <Check size={12} /> Activo
                   </span>
                 ) : isHovered ? (
-                  <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-surface px-2 py-0.5 text-caption text-muted">
+                  <span className="flex shrink-0 items-center gap-1 whitespace-nowrap border border-foreground/30 bg-surface px-2 py-0.5 text-caption text-muted">
                     <Eye size={12} /> Preview
                   </span>
                 ) : null}

@@ -448,7 +448,7 @@ export function ControlCenter() {
   return (
     <div className="space-y-4">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-xl border border-border bg-surface-light/90 p-4">
+      <section className="relative overflow-hidden border border-foreground/15 bg-surface p-4">
         <div className="relative flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
             <p className="text-caption uppercase tracking-eyebrow text-muted">{t.control.eyebrow}</p>
@@ -469,7 +469,7 @@ export function ControlCenter() {
         </div>
       </section>
 
-      <nav className="rounded-2xl px-3 py-2">
+      <nav className="px-3 py-2">
         <div className="flex flex-wrap items-center gap-2">
           {[
             ['profile', t.control.nav.profile],
@@ -485,7 +485,7 @@ export function ControlCenter() {
               key={id}
               type="button"
               onClick={() => scrollToControlSection(id)}
-              className="rounded-lg px-3 py-1.5 text-xs text-muted hover:bg-surface hover:text-white"
+              className="om-list-item px-3 py-1.5 text-xs text-muted hover:text-foreground"
             >
               {label}
             </button>
@@ -500,7 +500,7 @@ export function ControlCenter() {
 
       {/* KPIs */}
       <section className="workspace-auto-grid-sm gap-3">
-        <article className="flex items-center gap-3 rounded-xl border border-border bg-surface-light/80 p-3">
+        <article className="flex items-center gap-3 border border-foreground/15 bg-surface p-3">
           <BrandIcon name="Chip" size={28} />
           <div className="min-w-0">
             <p className="truncate text-caption uppercase tracking-label text-muted">{t.control.kpis.activeModules}</p>
@@ -508,7 +508,7 @@ export function ControlCenter() {
             <p className="truncate text-caption text-muted">{t.control.kpis.registered(plugins.length)}</p>
           </div>
         </article>
-        <article className="flex items-center gap-3 rounded-xl border border-border bg-surface-light/80 p-3">
+        <article className="flex items-center gap-3 border border-foreground/15 bg-surface p-3">
           <BrandIcon name="Cards" size={28} />
           <div className="min-w-0">
             <p className="truncate text-caption uppercase tracking-label text-muted">{t.control.kpis.dashboardWidgets}</p>
@@ -516,7 +516,7 @@ export function ControlCenter() {
             <p className="truncate text-caption text-muted">{t.control.kpis.connectedReady}</p>
           </div>
         </article>
-        <article className="flex items-center gap-3 rounded-xl border border-border bg-surface-light/80 p-3">
+        <article className="flex items-center gap-3 border border-foreground/15 bg-surface p-3">
           <BrandIcon name="TomeAtlas" size={28} />
           <div className="min-w-0">
             <p className="truncate text-caption uppercase tracking-label text-muted">
@@ -658,8 +658,8 @@ export function ControlCenter() {
                     onClick={() => setSettingsDraft((prev) => ({ ...prev, theme: t.value }))}
                     className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left transition-all ${
                       settingsDraft.theme === t.value
-                        ? 'border-accent bg-accent/15 text-white'
-                        : 'border-border bg-surface-light/50 text-muted hover:border-accent/40 hover:text-white'
+                        ? 'om-selected font-semibold'
+                        : 'border-foreground/15 bg-surface text-muted hover:border-cursor/48 hover:text-foreground'
                     }`}
                   >
                     <span
@@ -1206,8 +1206,8 @@ export function ControlCenter() {
       </CollapsibleSection>
 
       {leaveGuardOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-surface-light p-5 shadow-2xl">
+        <div className="om-scrim fixed inset-0 z-[80] flex items-center justify-center p-4">
+          <div className="om-frame w-full max-w-md p-5">
             <h2 className="text-lg font-semibold text-white">{t.control.leaveGuard.title}</h2>
             <p className="mt-2 text-sm text-muted">
               {t.control.leaveGuard.body}
@@ -1226,7 +1226,7 @@ export function ControlCenter() {
                   setLeaveGuardOpen(false)
                   setPendingNavigation(null)
                 }}
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-xs text-muted hover:text-white"
+                className="om-control px-3 py-2 text-xs text-muted hover:text-foreground"
               >
                 {t.control.leaveGuard.stay}
               </button>
@@ -1234,7 +1234,7 @@ export function ControlCenter() {
                 type="button"
                 onClick={discardAndExit}
                 disabled={leaveGuardBusy}
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-xs text-muted hover:text-white disabled:opacity-50"
+                className="om-control px-3 py-2 text-xs text-muted hover:text-foreground disabled:opacity-50"
               >
                 {t.control.leaveGuard.discard}
               </button>

@@ -98,10 +98,10 @@ function hasPluginActivityToday(pluginId: string): boolean {
 }
 
 const NAV_LINK_CLASS = (isActive: boolean) =>
-  `flex min-h-[44px] items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-200 ${
+  `om-list-item flex min-h-[44px] items-center gap-3 border border-transparent px-3 py-2 text-sm ${
     isActive
-      ? 'bg-accent/15 text-accent font-semibold'
-      : 'text-foreground/75 hover:bg-surface-lighter hover:text-foreground'
+      ? 'om-selected font-semibold shadow-[inset_2px_0_0_0_rgb(var(--color-accent))]'
+      : 'text-foreground/75 hover:text-foreground'
   }`
 
 function isWorkspacePathActive(currentPath: string, targetPath: string, end?: boolean): boolean {
@@ -159,10 +159,10 @@ function ChildNavLink({ item }: { item: NavItemDefinition }) {
       key={item.id}
       to={item.path}
       className={({ isActive }) =>
-        `relative flex items-center gap-2 rounded-md py-1.5 pl-8 pr-3 text-xs transition-all duration-200 ${
+        `om-list-item relative flex items-center gap-2 py-1.5 pl-8 pr-3 text-xs ${
           isActive
-            ? 'bg-accent/10 text-accent-light'
-            : 'text-muted/70 hover:bg-surface-lighter/50 hover:text-muted'
+            ? 'border-l-2 border-l-accent bg-accent/20 text-accent'
+            : 'text-muted/70 hover:text-muted'
         }`
       }
     >
@@ -213,7 +213,7 @@ function ModuleGroup({
             type="button"
             {...attributes}
             {...listeners}
-            className="shrink-0 rounded-md p-1 text-muted/45 transition-colors hover:bg-surface-lighter hover:text-muted"
+            className="shrink-0 rounded-md p-1 text-muted/45 transition-colors hover:bg-cursor/10 hover:text-muted"
             aria-label={t.dashboard.moveTile(group.parent.label)}
             title={t.sidebar.dragToReorder}
           >
@@ -225,12 +225,12 @@ function ModuleGroup({
           to={group.parent.path}
           end={!hasActiveChild}
           className={({ isActive }) =>
-            `relative flex min-w-0 flex-1 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
+            `om-list-item relative flex min-w-0 flex-1 items-center gap-3 border border-transparent px-3 py-2 text-sm font-medium ${
               sidebarCollapsed ? 'justify-center' : ''
             } ${
               isActive
-                ? 'bg-accent/15 text-accent font-semibold'
-                : 'text-foreground/80 hover:bg-surface-lighter hover:text-foreground'
+                ? 'om-selected font-semibold shadow-[inset_2px_0_0_0_rgb(var(--color-accent))]'
+                : 'text-foreground/80 hover:text-foreground'
             }`
           }
         >
@@ -246,7 +246,7 @@ function ModuleGroup({
           <button
             type="button"
             onClick={() => onToggleChildren(group.parent.pluginId)}
-            className="shrink-0 rounded-md p-1.5 text-muted transition-colors hover:bg-surface-lighter hover:text-accent-light"
+            className="shrink-0 rounded-md p-1.5 text-muted transition-colors hover:bg-cursor/10 hover:text-accent"
             aria-label={childrenCollapsed ? t.sidebar.showPages(group.parent.label) : t.sidebar.hidePages(group.parent.label)}
             title={childrenCollapsed ? t.sidebar.showPages(group.parent.label) : t.sidebar.hidePages(group.parent.label)}
           >
@@ -445,7 +445,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
     <aside
       role="complementary"
       aria-label={t.sidebar.aria}
-      className={`fixed left-0 top-0 z-50 flex h-full flex-col bg-surface-light/95 backdrop-blur-md transition-all duration-200 lg:z-40 ${
+      className={`fixed left-0 top-0 z-50 flex h-full flex-col border-r border-foreground/15 bg-surface transition-all duration-200 lg:z-40 ${
         drawerOpen ? 'translate-x-0' : 'translate-x-[-100%] lg:translate-x-0'
       } ${sidebarCollapsed ? 'w-16' : 'w-56'}`}
     >
@@ -468,7 +468,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
           onClick={toggleCollapse}
           aria-label={sidebarCollapsed ? t.sidebar.expand : t.sidebar.collapse}
           aria-expanded={!sidebarCollapsed}
-          className="shrink-0 rounded p-1 text-muted hover:bg-surface-lighter"
+          className="om-control shrink-0 p-1 text-muted hover:text-foreground"
         >
           {sidebarCollapsed ? <ChevronRight size={18} aria-hidden /> : <ChevronLeft size={18} aria-hidden />}
         </button>
@@ -500,7 +500,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
                     <button
                       type="button"
                       onClick={toggleModuleOrderLock}
-                      className="inline-flex h-5 w-5 items-center justify-center rounded-md text-muted/55 transition-colors hover:bg-surface-lighter hover:text-accent-light"
+                      className="inline-flex h-5 w-5 items-center justify-center rounded-md text-muted/55 transition-colors hover:bg-cursor/10 hover:text-accent"
                       aria-label={sidebarNavState.moduleOrderLocked ? t.sidebar.unlockOrder : t.sidebar.lockOrder}
                       title={sidebarNavState.moduleOrderLocked ? t.sidebar.unlockOrder : t.sidebar.lockOrder}
                     >
@@ -563,7 +563,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
       {!sidebarCollapsed && (
         <WorkspaceNavLink
           to="/review"
-          className="mx-2 mb-2 block rounded-xl bg-surface/60 p-2.5 transition-colors hover:bg-surface/80"
+          className="om-panel mx-2 mb-2 block p-2.5 transition-colors hover:border-cursor/48"
           title={t.sidebar.progressTitle(level, points)}
         >
           <div className="flex items-center gap-2">
@@ -608,10 +608,10 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
               <WorkspaceNavLink
                 to="/control"
                 className={({ isActive }) =>
-                  `flex flex-1 items-center justify-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
+                  `om-list-item flex flex-1 items-center justify-center gap-2 px-2 py-1.5 text-xs ${
                     isActive
-                      ? 'bg-accent/15 text-accent-light'
-                      : 'text-muted hover:bg-surface-lighter hover:text-white'
+                      ? 'om-selected'
+                      : 'text-muted hover:text-foreground'
                   }`
                 }
                 title={t.common.settings}
@@ -622,7 +622,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
               <SystemSuggestions />
               <button
                 onClick={() => void logout()}
-                className="flex items-center justify-center gap-2 rounded-md px-2 py-1.5 text-xs text-muted transition-colors hover:bg-surface-lighter hover:text-white"
+                className="om-list-item flex items-center justify-center gap-2 px-2 py-1.5 text-xs text-muted hover:text-foreground"
                 title={t.sidebar.logout}
                 aria-label={t.sidebar.logout}
               >
@@ -633,7 +633,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
             <FeedbackLauncher />
             <WorkspaceNavLink
               to="/shortcuts"
-              className="flex w-full items-center justify-center gap-2 rounded-md px-2 py-1.5 text-xs text-muted transition-colors hover:bg-surface-lighter hover:text-white"
+              className="om-list-item flex w-full items-center justify-center gap-2 px-2 py-1.5 text-xs text-muted hover:text-foreground"
               title={t.routes['core-shortcuts']}
             >
               <Keyboard size={14} />

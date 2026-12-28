@@ -331,7 +331,7 @@ export function CommandPalette({ onShortcutHandled }: CommandPaletteProps) {
     if (!showHint) return null
     return (
       <div
-        className="fixed bottom-4 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-surface-light/90 px-4 py-2 text-xs text-foreground backdrop-blur"
+        className="om-panel fixed bottom-4 left-1/2 z-[90] flex -translate-x-1/2 items-center px-4 py-2 text-xs text-foreground"
         role="status"
       >
         <span>
@@ -350,18 +350,18 @@ export function CommandPalette({ onShortcutHandled }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 px-4 pt-24 backdrop-blur-xs"
+      className="om-scrim fixed inset-0 z-[100] flex items-start justify-center px-4 pt-24"
       onClick={() => setOpen(false)}
       role="dialog"
       aria-modal="true"
       aria-label={t.commandPalette.aria}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-2xl bg-surface-light shadow-2xl"
+        className="om-frame w-full max-w-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
       >
-        <div className="flex items-center gap-3 border-b border-border px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-foreground/15 px-4 py-3">
           <Search size={16} className="text-muted" aria-hidden />
           <input
             ref={inputRef}
@@ -410,8 +410,8 @@ export function CommandPalette({ onShortcutHandled }: CommandPaletteProps) {
                   aria-selected={active}
                   onClick={() => handleSelect(r)}
                   onMouseEnter={() => setActiveIndex(i)}
-                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
-                    active ? 'bg-accent/15 text-white' : 'text-foreground/80 hover:bg-surface-lighter'
+                  className={`om-list-item flex w-full items-center gap-3 px-3 py-2 text-left ${
+                    active ? 'om-selected' : 'text-foreground/80'
                   }`}
                 >
                   <Icon size={14} className="shrink-0 text-muted" aria-hidden />
@@ -419,7 +419,7 @@ export function CommandPalette({ onShortcutHandled }: CommandPaletteProps) {
                     <p className="truncate text-sm">{r.title}</p>
                     {r.subtitle && <p className="truncate text-xs text-muted">{r.subtitle}</p>}
                   </div>
-                  <span className="shrink-0 rounded bg-surface-lighter px-1.5 py-0.5 text-micro uppercase tracking-eyebrow text-muted">
+                  <span className="om-chip shrink-0 uppercase tracking-eyebrow text-muted">
                     {t.commandPalette.kinds[r.kind]}
                   </span>
                 </button>
@@ -428,7 +428,7 @@ export function CommandPalette({ onShortcutHandled }: CommandPaletteProps) {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border px-4 py-2 text-micro uppercase tracking-eyebrow text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-foreground/15 px-4 py-2 text-micro uppercase tracking-eyebrow text-muted">
           <span><kbd className="rounded bg-surface-lighter px-1">↑</kbd> <kbd className="rounded bg-surface-lighter px-1">↓</kbd> {t.commandPalette.footerNavigate}</span>
           <span><kbd className="rounded bg-surface-lighter px-1">Enter</kbd> {t.commandPalette.footerOpen}</span>
           <span><kbd className="rounded bg-surface-lighter px-1">Ctrl</kbd>+<kbd className="rounded bg-surface-lighter px-1">/</kbd> {t.commandPalette.footerOpenBeside}</span>

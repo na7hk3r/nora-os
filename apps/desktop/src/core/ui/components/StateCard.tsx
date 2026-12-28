@@ -42,7 +42,7 @@ export function StateCard({
   > = {
     loading: {
       bg: 'bg-slate-900/50 border-slate-700',
-      icon: <div className="h-6 w-6 animate-spin rounded-full border-2 border-slate-500 border-t-blue-500" />,
+      icon: <div className="om-round h-6 w-6 animate-spin rounded-full border-2 border-slate-500 border-t-blue-500" />,
       titleText: 'Cargando...',
       defaultMessage: 'Por favor espera',
     },

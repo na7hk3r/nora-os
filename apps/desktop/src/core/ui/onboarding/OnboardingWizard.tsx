@@ -207,7 +207,7 @@ export function OnboardingWizard() {
       role="dialog"
       aria-modal="true"
       aria-label="Bienvenida y configuración inicial"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-surface/95 backdrop-blur-xs p-6"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-surface p-6"
     >
       {/* Progress dots */}
       {step !== 'welcome' && (
@@ -215,7 +215,7 @@ export function OnboardingWizard() {
           <button
             type="button"
             onClick={goBack}
-            className="absolute left-6 top-6 z-10 flex items-center gap-2 rounded-full border border-border bg-surface-light/85 px-3 py-2 text-xs font-medium text-muted shadow-lg backdrop-blur transition-colors hover:border-accent/50 hover:text-white"
+            className="om-control absolute left-6 top-6 z-10 flex items-center gap-2 px-3 py-2 text-xs font-medium text-muted hover:text-foreground"
           >
             <ArrowLeft size={15} />
             Volver

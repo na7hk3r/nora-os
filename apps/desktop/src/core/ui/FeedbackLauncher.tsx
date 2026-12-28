@@ -88,8 +88,8 @@ export function FeedbackLauncher({
         aria-haspopup="dialog"
         className={
           collapsed
-            ? 'mx-auto inline-flex h-9 w-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-lighter hover:text-accent-light'
-            : 'flex w-full items-center justify-center gap-2 rounded-md px-2 py-1.5 text-xs text-muted transition-colors hover:bg-surface-lighter hover:text-white'
+            ? 'om-control mx-auto inline-flex h-9 w-9 items-center justify-center text-muted hover:text-foreground'
+            : 'om-control flex w-full items-center justify-center gap-2 px-2 py-1.5 text-xs text-muted hover:text-foreground'
         }
         title="Enviar feedback beta"
       >
@@ -102,11 +102,11 @@ export function FeedbackLauncher({
           role="dialog"
           aria-modal="true"
           aria-labelledby="feedback-title"
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 px-4 backdrop-blur-xs"
+          className="om-scrim fixed inset-0 z-[90] flex items-center justify-center px-4"
           onClick={() => setOpen(false)}
         >
           <section
-            className="w-full max-w-md rounded-2xl border border-border bg-surface-light p-5 text-left text-white shadow-2xl"
+            className="om-frame w-full max-w-md p-5 text-left text-white"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

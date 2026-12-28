@@ -77,7 +77,13 @@ export function BrandIcon({
       height={size}
       loading="lazy"
       draggable={false}
-      style={{ width: size, height: size, display: 'block', userSelect: 'none' }}
+      style={{
+        width: size,
+        height: size,
+        display: 'block',
+        userSelect: 'none',
+        filter: 'var(--brand-icon-filter, invert(1) hue-rotate(180deg) saturate(0.75))',
+      }}
     />
   )
   if (!tile) {
@@ -100,9 +106,11 @@ export function BrandIcon({
     justifyContent: 'center',
     flexShrink: 0,
     padding: pad,
-    background: '#fbf7ee', // crema neutral; los iconos son ilustrativos sobre papel
+    // Baldosa plana Omarchy: fill 4% + borde 1px 30% (el SVG se invierte en
+    // temas oscuros con --brand-icon-filter para mantener contraste).
+    background: 'rgb(var(--color-text) / 0.04)',
     borderRadius: 0,
-    border: '1px solid rgb(var(--color-border))',
+    border: '1px solid rgb(var(--color-text) / 0.30)',
     ...style,
   }
   return (

@@ -40,9 +40,9 @@ export function NoriSprite({
         aria-label={decorative ? undefined : label}
         aria-hidden={decorative || undefined}
         title={decorative ? undefined : label}
-        className={`${SIZE_CLASS[size]} relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-accent/35 bg-surface-light ${className}`}
+        className={`${SIZE_CLASS[size]} relative flex shrink-0 items-center justify-center overflow-hidden rounded-full om-round border border-accent/35 bg-surface-light ${className}`}
       >
-        <div className="absolute inset-2 rounded-full border border-white/10 bg-accent/10" />
+        <div className="om-round absolute inset-2 rounded-full border border-white/10 bg-accent/10" />
         <div className="relative text-center leading-none">
           <p className="text-[10px] font-bold uppercase text-accent-light">Nori</p>
           <p className="mt-1 text-sm font-black text-white">L{level}</p>

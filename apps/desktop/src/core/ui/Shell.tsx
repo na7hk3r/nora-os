@@ -97,7 +97,7 @@ export function Shell({ onGlobalShortcut }: ShellProps) {
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:border focus:border-accent focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
         {t.shell.skipToContent}
       </a>
@@ -107,14 +107,14 @@ export function Shell({ onGlobalShortcut }: ShellProps) {
       <button
         type="button"
         onClick={() => setDrawerOpen(true)}
-        className="fixed left-4 top-4 z-50 rounded-lg border border-border bg-surface-light/90 p-2.5 text-muted backdrop-blur lg:hidden"
+        className="om-control fixed left-4 top-4 z-50 p-2.5 text-muted hover:text-foreground lg:hidden"
         aria-label={t.shell.openSidebar}
       >
         <Menu size={20} />
       </button>
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs lg:hidden"
+          className="om-scrim fixed inset-0 z-40 lg:hidden"
           onClick={() => setDrawerOpen(false)}
           aria-hidden="true"
         />
@@ -132,7 +132,7 @@ export function Shell({ onGlobalShortcut }: ShellProps) {
             onClick={goBack}
             aria-label={t.shell.goBackAria}
             title={t.shell.goBackAria}
-            className={`fixed top-4 z-30 inline-flex items-center gap-2 rounded-full bg-surface-light/80 px-3 py-2 text-xs font-medium text-muted backdrop-blur transition-all hover:bg-surface-light hover:text-white ${
+            className={`om-control fixed top-4 z-30 inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-muted hover:text-foreground ${
               sidebarCollapsed ? 'left-20' : 'left-60'
             }`}
           >

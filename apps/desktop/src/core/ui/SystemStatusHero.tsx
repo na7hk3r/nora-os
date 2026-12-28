@@ -93,7 +93,7 @@ export function SystemStatusHero() {
 
   return (
     <section
-      className={`relative overflow-hidden rounded-xl border ${cfg.border} bg-surface-light/90 p-4 transition-all duration-300`}
+      className={`relative overflow-hidden border ${cfg.border} bg-surface p-4`}
     >
       {/* Background decoration: logo oficial Nora OS - ver visual-id/. */}
       <div className="pointer-events-none absolute -right-4 -top-4 h-36 w-36 opacity-10">
@@ -102,12 +102,12 @@ export function SystemStatusHero() {
 
       <div className="relative min-w-0 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-caption font-semibold ${cfg.badge}`}>
+          <span className={`inline-flex items-center gap-2 border px-2.5 py-0.5 text-caption font-semibold ${cfg.badge}`}>
             <span className={`h-1.5 w-1.5 rounded-full ${cfg.dot} animate-pulse`} />
             {cfg.label}
           </span>
           {streak >= 3 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/35 bg-warning/10 px-2.5 py-0.5 text-caption font-semibold text-warning">
+            <span className="inline-flex items-center gap-1.5 border border-warning/35 bg-warning/10 px-2.5 py-0.5 text-caption font-semibold text-warning">
               🔥 {streak} días en racha - no la rompas
             </span>
           )}

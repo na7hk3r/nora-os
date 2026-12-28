@@ -216,7 +216,7 @@ export function AuthScreen() {
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-base px-4 text-foreground">
-      <div className="w-full max-w-md border border-border bg-surface p-6">
+      <div className="om-frame w-full max-w-md p-6">
         <div className="mb-5 flex flex-col items-center text-center">
           {/* Logo oficial Nora OS - ver visual-id/. */}
           <NoraLogoMark size={64} glow className="mb-3 text-foreground/80" />
@@ -225,7 +225,7 @@ export function AuthScreen() {
           <LanguageSelector compact className="mt-4 justify-center" />
         </div>
 
-        <div className="mb-4 grid grid-cols-3 gap-2 rounded-lg bg-surface p-1 text-xs">
+        <div className="mb-4 grid grid-cols-3 gap-1 border border-foreground/15 bg-base p-1 text-xs">
           <button
             onClick={() => handleChangeMode('login')}
             className={`rounded-md px-2 py-2 ${mode === 'login' ? 'bg-accent text-white' : 'text-muted hover:text-white'}`}

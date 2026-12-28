@@ -271,14 +271,14 @@ function DashboardTileCard({
 
   return (
     <div
-      className={`group flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-light/85 p-4 shadow-lg transition-[border-color,box-shadow,opacity,transform] duration-200 ease-out ${
+      className={`group flex h-full min-h-0 flex-col overflow-hidden border border-foreground/15 bg-surface p-4 transition-colors duration-100 ease-out ${
         isOverlay
-          ? 'cursor-grabbing border-accent/70 bg-surface-light shadow-2xl ring-1 ring-accent/40 scale-[1.01]'
+          ? 'cursor-grabbing border-accent/70 bg-surface ring-1 ring-accent/40'
           : isDragging
-            ? 'border-accent/30 opacity-20 shadow-none'
+            ? 'border-accent/30 opacity-20'
             : isDropTarget
-              ? 'border-accent/60 shadow-xl ring-1 ring-accent/35'
-              : 'hover:border-accent/40 hover:shadow-xl'
+              ? 'border-accent/60 ring-1 ring-accent/35'
+              : 'hover:border-cursor/48'
       }`}
     >
       <div className="mb-3 flex w-full flex-wrap items-start justify-between gap-2 text-left">
@@ -751,7 +751,7 @@ export function Dashboard() {
         </div>
       ) : (
         <div className="workspace-auto-grid-lg gap-4">
-          <div className="dashboard-tile-w-2 flex flex-col rounded-2xl border border-border bg-surface-light/60 p-8">
+          <div className="dashboard-tile-w-2 flex flex-col border border-foreground/15 bg-surface p-8">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-surface">
                 <Puzzle size={24} className="text-muted" />
@@ -814,7 +814,7 @@ export function Dashboard() {
           </div>
 
           <div>
-            <div className="rounded-xl border border-border bg-surface-light/85 p-4 shadow-lg">
+            <div className="border border-foreground/15 bg-surface p-4">
               <div className="mb-3 flex items-center justify-between gap-2">
                 <h3 className="text-sm font-medium text-muted">{t.dashboard.recentActivity}</h3>
               </div>

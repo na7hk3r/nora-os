@@ -192,11 +192,11 @@ export function BackupSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="backup-passphrase-title"
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 px-4 backdrop-blur-xs"
+          className="om-scrim fixed inset-0 z-[90] flex items-center justify-center px-4"
           onClick={closePassphraseDialog}
         >
           <form
-            className="w-full max-w-md rounded-2xl border border-border bg-surface-light p-5 text-left text-white shadow-2xl"
+            className="om-frame w-full max-w-md p-5 text-left text-white"
             onClick={(event) => event.stopPropagation()}
             onSubmit={(event) => {
               event.preventDefault()
@@ -273,11 +273,11 @@ export function BackupSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="backup-restore-title"
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 px-4 backdrop-blur-xs"
+          className="om-scrim fixed inset-0 z-[90] flex items-center justify-center px-4"
           onClick={() => !busy && setConfirmPlainRestore(false)}
         >
           <section
-            className="w-full max-w-md rounded-2xl border border-border bg-surface-light p-5 text-left text-white shadow-2xl"
+            className="om-frame w-full max-w-md p-5 text-left text-white"
             onClick={(event) => event.stopPropagation()}
           >
             <h3 id="backup-restore-title" className="text-lg font-semibold">

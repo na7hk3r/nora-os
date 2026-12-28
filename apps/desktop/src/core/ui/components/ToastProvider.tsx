@@ -170,14 +170,14 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string)
   const palette = (() => {
     switch (variant) {
       case 'success':
-        return { border: 'border-emerald-500/40', bg: 'bg-emerald-500/10', icon: <CheckCircle2 size={16} className="text-emerald-300" /> }
+        return { border: '', bg: '', icon: <CheckCircle2 size={16} className="text-emerald-300" /> }
       case 'error':
-        return { border: 'border-red-500/40', bg: 'bg-red-500/10', icon: <AlertTriangle size={16} className="text-red-300" /> }
+        return { border: '', bg: '', icon: <AlertTriangle size={16} className="text-red-300" /> }
       case 'undo':
-        return { border: 'border-amber-500/40', bg: 'bg-amber-500/10', icon: <RotateCcw size={16} className="text-amber-300" /> }
+        return { border: '', bg: '', icon: <RotateCcw size={16} className="text-amber-300" /> }
       case 'info':
       default:
-        return { border: 'border-border', bg: 'bg-surface-light/90', icon: <Info size={16} className="text-muted" /> }
+        return { border: '', bg: '', icon: <Info size={16} className="text-muted" /> }
     }
   })()
 
@@ -196,7 +196,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string)
       role={variant === 'error' ? 'alert' : 'status'}
       aria-live={variant === 'error' ? 'assertive' : 'polite'}
       aria-atomic="true"
-      className={`pointer-events-auto flex items-start gap-3 rounded-xl border ${palette.border} ${palette.bg} px-3.5 py-2.5 text-sm text-white shadow-xl backdrop-blur-md animate-fade-in`}
+      className="om-frame pointer-events-auto flex items-start gap-3 px-3.5 py-2.5 text-sm text-white animate-fade-in"
     >
       <span className="mt-0.5 shrink-0">{palette.icon}</span>
       <p className="flex-1 leading-snug">{message}</p>
@@ -204,7 +204,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string)
         <button
           type="button"
           onClick={handleUndo}
-          className="shrink-0 rounded-md border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-100 hover:bg-amber-500/25"
+          className="shrink-0 border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-100 hover:border-amber-300/60 hover:bg-amber-500/25"
         >
           {undoLabel ?? 'Deshacer'}
         </button>

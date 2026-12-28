@@ -129,9 +129,9 @@ export function DailyScoreScreen({ onDismiss, onOpenCopilot }: DailyScoreScreenP
       role="dialog"
       aria-modal="true"
       aria-label="Resumen del día"
-      className="fixed inset-0 z-40 flex items-center justify-center overflow-y-auto bg-base/95 p-6"
+      className="om-scrim fixed inset-0 z-40 flex items-center justify-center overflow-y-auto p-6"
     >
-      <div className="w-full max-w-xl border border-border bg-surface p-6 md:p-8">
+      <div className="om-frame w-full max-w-xl p-6 md:p-8">
         {loading && (
           <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted">
             <Loader2 size={16} className="animate-spin" aria-hidden="true" />

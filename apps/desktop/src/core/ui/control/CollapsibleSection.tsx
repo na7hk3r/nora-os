@@ -65,16 +65,16 @@ export function CollapsibleSection({
 
   return (
     <section
-      className={`overflow-hidden rounded-2xl bg-surface-light/50 ${className}`}
+      className={`overflow-hidden border border-foreground/15 bg-surface ${className}`}
     >
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls={`cc-section-${id}`}
-        className="group flex w-full items-center gap-3 px-6 py-3 text-left transition-colors hover:bg-surface-light"
+        className="group flex w-full items-center gap-3 px-6 py-3 text-left transition-colors hover:bg-cursor/10"
       >
-        {icon && <span className="shrink-0 text-accent-light">{icon}</span>}
+        {icon && <span className="shrink-0 text-accent">{icon}</span>}
         <div className="min-w-0 flex-1">
           <h2 className="flex flex-wrap items-center gap-2 text-base font-semibold">
             {title}
@@ -91,7 +91,7 @@ export function CollapsibleSection({
         )}
         <ChevronDown
           size={18}
-          className={`shrink-0 text-muted transition-transform duration-200 group-hover:text-accent-light ${
+          className={`shrink-0 text-muted transition-transform duration-200 group-hover:text-accent ${
             open ? 'rotate-180' : ''
           }`}
           aria-hidden

@@ -50,8 +50,8 @@ export function AppUpdateBanner() {
   }
 
   return (
-    <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 flex items-center gap-3 rounded-full border border-accent/40 bg-surface-light/95 px-4 py-2 text-sm shadow-2xl backdrop-blur">
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/20 text-accent-light">
+    <div className="om-frame fixed bottom-6 left-1/2 z-50 -translate-x-1/2 flex items-center gap-3 px-4 py-2 text-sm">
+      <span className="flex h-7 w-7 items-center justify-center border border-accent/50 bg-accent/15 text-accent">
         {isDownloaded ? <RotateCw size={14} /> : <Download size={14} />}
       </span>
       <div className="flex flex-col leading-tight">
@@ -66,14 +66,14 @@ export function AppUpdateBanner() {
         type="button"
         onClick={action}
         disabled={busy}
-        className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white hover:bg-accent/80 disabled:opacity-40"
+        className="border border-accent bg-accent px-3 py-1 text-xs font-semibold text-white hover:border-highlight hover:bg-highlight disabled:opacity-40"
       >
         {isDownloaded ? (en ? 'Restart and install' : 'Reiniciar e instalar') : (en ? 'Download' : 'Descargar')}
       </button>
       <button
         type="button"
         onClick={() => setDismissed(true)}
-        className="rounded-full p-1 text-muted hover:bg-surface hover:text-white"
+        className="p-1 text-muted hover:bg-cursor/10 hover:text-foreground"
         title={en ? 'Close' : 'Cerrar'}
         aria-label={en ? 'Close' : 'Cerrar'}
       >

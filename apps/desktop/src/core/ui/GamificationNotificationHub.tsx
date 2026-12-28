@@ -218,8 +218,8 @@ export function GamificationNotificationHub() {
       </div>
 
       {levelOverlay.visible && (
-        <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-black/45 backdrop-blur-[2px]">
-          <div className="relative w-[min(620px,92vw)] overflow-hidden rounded-3xl border border-accent/35 bg-surface-light/95 p-8 text-center shadow-2xl animate-level-burst">
+        <div className="om-scrim pointer-events-none fixed inset-0 z-[60] flex items-center justify-center">
+          <div className="om-frame relative w-[min(620px,92vw)] overflow-hidden p-8 text-center animate-level-burst">
             <div className="absolute inset-0 opacity-90">
               {confetti.map((piece) => (
                 <span

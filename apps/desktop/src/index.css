@@ -87,12 +87,31 @@
   --text-caption--line-height: 1rem;
   --text-body-sm: 0.75rem;
   --text-body-sm--line-height: 1.125rem;
-  --text-body: 0.875rem;
-  --text-body--line-height: 1.35rem;
+  --text-body: 0.8125rem;
+  --text-body--line-height: 1.2rem;
   --text-title: 1rem;
   --text-title--line-height: 1.4rem;
   --text-display: 1.25rem;
   --text-display--line-height: 1.6rem;
+
+  /* Escala compacta del shell Omarchy (Style.qml: caption 10, bodySmall 11,
+   * body 12, subtitle 13, title 14, heading 16, display 24). Pisamos los
+   * defaults de Tailwind para que text-xs/sm/base/lg/xl sigan la densidad
+   * nativa sin tocar cada componente. */
+  --text-xs: 0.6875rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.2rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.35rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.4rem;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.5rem;
+  --text-2xl: 1.375rem;
+  --text-2xl--line-height: 1.75rem;
+  --text-3xl: 1.625rem;
+  --text-3xl--line-height: 2rem;
 
   /* Tracking semántico (Etapa 5.4).
    *  - eyebrow:  uppercase labels (lo que antes era tracking-[0.18em]/[0.2em])
@@ -204,6 +223,9 @@
   --color-muted: rgb(var(--color-muted));
   --color-border: rgb(var(--color-border));
   --color-foreground: rgb(var(--color-text));
+  --color-cursor: rgb(var(--color-cursor));
+  --color-frame: rgb(var(--color-frame));
+  --color-highlight: rgb(var(--color-highlight));
 }
 
 /* ========== DESIGN TOKENS — TEMA DEFAULT (Omarchy — tema actual Greek Noir)
@@ -222,7 +244,7 @@
 
   /* Accent — tema Omarchy (naranja Greek Noir) */
   --color-accent:           242 86 35;     /* #F25623 */
-  --color-accent-light:     240 145 58;    /* orange #f0913a */
+  --color-accent-light:     136 165 125;   /* sage #88A57D — hover/cursor del shell */
 
   /* Typography */
   --color-text:             204 208 207;   /* foreground #CCD0CF */
@@ -230,6 +252,11 @@
 
   /* Border */
   --color-border:           58 58 58;
+
+  /* Estados Omarchy Quattro (shell.toml Greek Noir) */
+  --color-cursor:           136 165 125;   /* #88A57D — hover */
+  --color-frame:            112 110 94;    /* #706E5E — marco 3px */
+  --color-highlight:        245 110 15;    /* #F56E0F — pressed/selección */
 
   /* Fondo plano — sin gradiente decorativo */
   --bg-gradient: #101010;
@@ -270,6 +297,10 @@
 
   --color-border:           60 55 90;
 
+  --color-cursor:           222 191 216;   /* #DEBFD8 */
+  --color-frame:            122 114 176;   /* #7A72B0 */
+  --color-highlight:        106 57 246;    /* #6A39F6 */
+
   --bg-gradient: #0b0b12;
 
   --chart-grid:           #3c3760;
@@ -307,6 +338,10 @@
   --color-text:             46 32 20;      /* #2e2014 — marrón muy profundo (≈14:1 sobre crema) */
   --color-muted:            96 78 60;      /* #604e3c — sage-arena tostada (≈6.5:1 sobre crema) */
   --color-border:           218 204 178;   /* #dacc b2 — borde definido sin ser duro */
+
+  --color-cursor:           138 171 126;   /* #8aab7e — sage */
+  --color-frame:            184 169 138;   /* #b8a98a */
+  --color-highlight:        196 95 65;     /* #c45f41 */
 
   --bg-gradient: #fbf7ee;
 
@@ -378,6 +413,10 @@
   --color-muted:            140 120 200;   /* #8c78c8 */
   --color-border:           60 20 120;     /* #3c1478 */
 
+  --color-cursor:           126 249 255;   /* #7ef9ff */
+  --color-frame:            85 40 160;     /* #5528a0 */
+  --color-highlight:        255 0 230;     /* #ff00e6 */
+
   --bg-gradient: #03000c;
 
   --chart-grid:           #3c1478;
@@ -401,6 +440,10 @@
   --color-muted:            125 155 195;   /* #7d9bc3 */
   --color-border:           44 62 100;     /* #2c3e64 */
 
+  --color-cursor:           147 197 253;   /* #93c5fd */
+  --color-frame:            74 100 156;    /* #4a649c */
+  --color-highlight:        96 165 250;    /* #60a5fa */
+
   --bg-gradient: #0a0e19;
 
   --chart-grid:           #2c3e64;
@@ -423,6 +466,10 @@
   --color-text:             212 244 218;   /* #d4f4da */
   --color-muted:            110 170 125;   /* #6eaa7d */
   --color-border:           30 65 40;      /* #1e4128 */
+
+  --color-cursor:           74 222 128;    /* #4ade80 */
+  --color-frame:            58 108 72;     /* #3a6c48 */
+  --color-highlight:        34 197 94;     /* #22c55e */
 
   --bg-gradient: #040a06;
 
@@ -452,6 +499,10 @@
   --color-muted:            142 153 175;   /* #8e99af */
   --color-border:           67 76 94;      /* #434c5e */
 
+  --color-cursor:           143 188 187;   /* #8fbcbb */
+  --color-frame:            76 86 106;     /* #4c566a */
+  --color-highlight:        136 192 208;   /* #88c0d0 */
+
   --bg-gradient: #242933;
 
   --chart-grid:           #434c5e;
@@ -479,6 +530,10 @@
   --color-text:             205 214 244;   /* #cdd6f4 — text */
   --color-muted:            166 173 200;   /* #a6adc8 — subtext */
   --color-border:           69 71 90;      /* #45475a */
+
+  --color-cursor:           166 173 200;   /* #a6adc8 */
+  --color-frame:            88 91 112;     /* #585b70 */
+  --color-highlight:        250 179 135;   /* #fab387 */
 
   --bg-gradient: #181825;
 
@@ -508,6 +563,10 @@
   --color-muted:            148 148 148;   /* #949494 */
   --color-border:           58 58 58;      /* #3a3a3a */
 
+  --color-cursor:           180 180 180;   /* #b4b4b4 */
+  --color-frame:            92 92 92;      /* #5c5c5c */
+  --color-highlight:        229 229 229;   /* #e5e5e5 */
+
   --bg-gradient: #121212;
 
   --chart-grid:           #3a3a3a;
@@ -531,10 +590,10 @@ html, body, #root {
   color: rgb(var(--color-text));
 }
 
-/* Selección de texto con el acento del tema (Omarchy selection). */
+/* Selección de texto: highlight naranja con texto oscuro (Omarchy). */
 ::selection {
-  background: rgb(var(--color-accent) / 0.35);
-  color: rgb(var(--color-text));
+  background: rgb(var(--color-highlight));
+  color: rgb(var(--color-base));
 }
 
 /* Sobre el acento va texto oscuro (accentForeground de Omarchy): blanco
@@ -554,12 +613,12 @@ html, body, #root {
 
 ::-webkit-scrollbar-track {
   background: var(--scrollbar-track);
-  border-radius: 99px;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 99px;
+  border-radius: 0;
   transition: background 0.2s ease;
 }
 
@@ -892,20 +951,22 @@ video {
   }
 }
 
-/* Focus ring: acento del tema y esquinas rectas (Omarchy) */
+/* Focus ring: borde accent 82% (Style.qml) recto y contenido. */
 *:focus-visible {
-  outline: 2px solid rgb(var(--color-accent));
-  outline-offset: 2px;
+  outline: 2px solid rgb(var(--color-accent) / 0.82);
+  outline-offset: 1px;
   border-radius: 0;
 }
 
-/* Inputs y botones con transición suave */
+/* Controles con la transición del shell: 100ms cubic-bezier(0.23,1,0.32,1) */
 button,
 input,
 select,
 textarea {
-  transition: background-color 0.15s ease, border-color 0.15s ease,
-    box-shadow 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 100ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 100ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 100ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 100ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* ========== UTILIDADES REUTILIZABLES ========== */
@@ -1212,3 +1273,137 @@ textarea {
 /* ========== TEMA LIGHT — overrides de superficies ==========
  * Las superficies y sombras ya salen de tokens por tema; no hace falta
  * duplicar gradientes ni sombras acá. */
+
+
+/* ========== OMARCHY NATIVE — SHELL QUATTRO ========== */
+
+/* Hyprland rounding = 0: `rounded-full` se vuelve recto en todo el chrome.
+ * Solo quedan circulares los elementos que llevan .om-round (spinners,
+ * sprites, gauges circulares). */
+.rounded-full {
+  border-radius: 0 !important;
+}
+.rounded {
+  border-radius: 0 !important;
+}
+.om-round,
+.rounded-full.om-round {
+  border-radius: 9999px !important;
+}
+
+/* Popups y diálogos: marco 3px del borde activo de Hyprland (#706E5E),
+ * superficie opaca #171717, sin sombra ni blur. */
+.om-frame {
+  border: 3px solid rgb(var(--color-frame)) !important;
+  background: rgb(var(--color-surface)) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.om-panel {
+  border: 1px solid rgb(var(--color-text) / 0.30);
+  background: rgb(var(--color-surface));
+}
+.om-scrim {
+  background: rgb(var(--color-surface) / 0.6);
+  backdrop-filter: none !important;
+}
+
+/* Chip/badge: estado normal de control (fill 4%, borde 1px 30%). */
+.om-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(var(--color-text) / 0.30);
+  background: rgb(var(--color-text) / 0.04);
+  padding: 0.125rem 0.45rem;
+  font-size: var(--text-caption);
+  line-height: 1rem;
+  border-radius: 0;
+}
+
+/* Teclas (kbd) planas con borde 1px. */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  border: 1px solid rgb(var(--color-text) / 0.30);
+  background: rgb(var(--color-text) / 0.04);
+  padding: 0.05rem 0.35rem;
+  font-family: inherit;
+  font-size: var(--text-caption);
+  line-height: 1rem;
+  color: rgb(var(--color-text));
+  border-radius: 0;
+}
+
+/* Controles nativos con el acento del tema. */
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'],
+progress {
+  accent-color: rgb(var(--color-accent));
+}
+
+/* Estados de control del shell (Style.qml): normal 4%/30%, hover sage
+ * 10%/48%, focus accent 12%/82%, pressed #F56E0F 24%, todo 100ms. */
+.om-control {
+  border: 1px solid rgb(var(--color-text) / 0.30);
+  background: rgb(var(--color-text) / 0.04);
+  border-radius: 0;
+  transition: background-color 100ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 100ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.om-control:hover {
+  border-color: rgb(var(--color-cursor) / 0.48);
+  background: rgb(var(--color-cursor) / 0.10);
+}
+.om-control:focus-visible {
+  border-color: rgb(var(--color-accent) / 0.82);
+  background: rgb(var(--color-accent) / 0.12);
+}
+.om-control:active {
+  background: rgb(var(--color-highlight) / 0.24);
+}
+
+/* Ítem seleccionado (launcher/menú/lista): fill accent 20%, borde 1px
+ * accent 88%, texto accent. */
+.om-selected {
+  border-color: rgb(var(--color-accent) / 0.88) !important;
+  background: rgb(var(--color-accent) / 0.20) !important;
+  color: rgb(var(--color-accent)) !important;
+}
+
+/* Ítem de listado: hover sage 10%; focus accent 12%. */
+.om-list-item {
+  transition: background-color 100ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 100ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.om-list-item:hover {
+  background: rgb(var(--color-cursor) / 0.10);
+}
+.om-list-item:focus-visible {
+  background: rgb(var(--color-accent) / 0.12);
+  outline: 1px solid rgb(var(--color-accent) / 0.82);
+  outline-offset: -1px;
+}
+
+/* Filtro de los iconos ilustrativos (BrandIcon): en temas oscuros pasan a
+ * negativo para integrarse al fondo plano; en light se dejan como están. */
+:root,
+[data-theme="default"],
+[data-theme="obsidian"],
+[data-theme="cyberpunk"],
+[data-theme="calma"],
+[data-theme="bosque"],
+[data-theme="nord"],
+[data-theme="mocha"],
+[data-theme="graphite"] {
+  --brand-icon-filter: invert(1) hue-rotate(180deg) saturate(0.75);
+}
+[data-theme="light"] {
+  --brand-icon-filter: none;
+}
