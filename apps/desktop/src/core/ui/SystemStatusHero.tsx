@@ -93,31 +93,29 @@ export function SystemStatusHero() {
 
   return (
     <section
-      className={`relative overflow-hidden rounded-2xl border ${cfg.border} bg-surface-light/90 p-6 shadow-2xl transition-all duration-300`}
+      className={`relative overflow-hidden rounded-xl border ${cfg.border} bg-surface-light/90 p-4 transition-all duration-300`}
     >
       {/* Background decoration: logo oficial Nora OS - ver visual-id/. */}
-      <div className="pointer-events-none absolute -right-6 -top-6 h-56 w-56 opacity-25">
-        <NoraLogoMark size={224} className="h-full w-full text-foreground/60" glow />
+      <div className="pointer-events-none absolute -right-4 -top-4 h-36 w-36 opacity-10">
+        <NoraLogoMark size={144} className="h-full w-full text-foreground/60" glow />
       </div>
 
-      <div className="relative flex flex-col gap-4">
-        {/* Status + insight */}
-        <div className="min-w-0 space-y-2">
-
-          <div className="flex items-center gap-3">
-            <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${cfg.badge}`}>
-              <span className={`h-2 w-2 rounded-full ${cfg.dot} animate-pulse`} />
-              {cfg.label}
+      <div className="relative min-w-0 space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-caption font-semibold ${cfg.badge}`}>
+            <span className={`h-1.5 w-1.5 rounded-full ${cfg.dot} animate-pulse`} />
+            {cfg.label}
+          </span>
+          {streak >= 3 && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/35 bg-warning/10 px-2.5 py-0.5 text-caption font-semibold text-warning">
+              🔥 {streak} días en racha - no la rompas
             </span>
-            {streak >= 3 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/35 bg-warning/10 px-3 py-1 text-xs font-semibold text-warning">
-                🔥 {streak} días en racha - no la rompas
-              </span>
-            )}
-          </div>
+          )}
+        </div>
 
-          <h1 className="font-display text-2xl font-semibold leading-tight">{getGreeting(profileName)}</h1>
-          <p className="max-w-xl text-sm text-muted">{heroState.insight}</p>
+        <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-3">
+          <h1 className="font-display text-xl font-semibold leading-tight">{getGreeting(profileName)}</h1>
+          <p className="min-w-0 text-sm text-muted">{heroState.insight}</p>
         </div>
       </div>
     </section>

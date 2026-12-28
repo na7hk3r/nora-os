@@ -78,6 +78,7 @@ export function GlobalProgress() {
   const { t, language } = useI18n()
   const { points, level, streak, history, unlockedIds, achievements } = useGamificationStore()
   const [achievementsExpanded, setAchievementsExpanded] = useState(false)
+  const [rewardsExpanded, setRewardsExpanded] = useState(false)
   const [evolutionsOpen, setEvolutionsOpen] = useState(false)
   const progress = getNoriProgress(points, level)
   const stage = getNoriStage(level)
@@ -213,38 +214,58 @@ export function GlobalProgress() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-border bg-surface/50 p-3">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="text-xs uppercase tracking-eyebrow text-muted">Desbloqueos de Nori</p>
-          <span className="text-caption text-muted">{level}/15 activos</span>
-        </div>
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">
-          {NORA_REWARDS.map((reward) => {
-            const unlocked = reward.level <= level
-            const rewardCopy = t.gamification.rewards[reward.id] ?? reward
-            return (
-              <div
-                key={reward.id}
-                className={`min-h-[88px] rounded-lg border p-2.5 transition-colors ${
-                  unlocked
-                    ? 'border-accent/35 bg-accent/10'
-                    : 'border-border bg-surface/60 opacity-75'
-                }`}
-                title={rewardCopy.description}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className={`text-caption font-semibold ${unlocked ? 'text-accent-light' : 'text-muted'}`}>
-                    {language === 'en' ? `Level ${reward.level}` : `Nivel ${reward.level}`}
-                  </span>
-                  {unlocked ? <Unlock size={12} className="text-success" /> : <LockKeyhole size={12} className="text-muted" />}
-                </div>
-                <p className="mt-1 line-clamp-2 text-xs font-semibold text-white">{rewardCopy.title}</p>
-                <p className="mt-1 line-clamp-2 text-caption text-muted">{rewardCopy.description}</p>
+      {(() => {
+        const latestUnlocked = [...NORA_REWARDS]
+          .filter((reward) => reward.level <= level)
+          .sort((a, b) => b.level - a.level)[0]
+        const collapsedRewards = [latestUnlocked, nextReward].filter(
+          (reward, index, list): reward is (typeof NORA_REWARDS)[number] =>
+            Boolean(reward) && list.findIndex((item) => item?.id === reward?.id) === index,
+        )
+        const visibleRewards = rewardsExpanded ? NORA_REWARDS : collapsedRewards
+        return (
+          <section className="rounded-xl border border-border bg-surface/50 p-3">
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <p className="text-xs uppercase tracking-eyebrow text-muted">Desbloqueos de Nori</p>
+              <div className="flex items-center gap-3">
+                <span className="text-caption text-muted">{level}/15 activos</span>
+                <button
+                  type="button"
+                  onClick={() => setRewardsExpanded((prev) => !prev)}
+                  className="rounded-md border border-border bg-surface px-2 py-0.5 text-caption text-muted transition-colors hover:text-white"
+                >
+                  {rewardsExpanded ? 'Ver menos' : 'Ver todos'}
+                </button>
               </div>
-            )
-          })}
-        </div>
-      </section>
+            </div>
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">
+              {visibleRewards.map((reward) => {
+                const unlocked = reward.level <= level
+                const rewardCopy = t.gamification.rewards[reward.id] ?? reward
+                return (
+                  <div
+                    key={reward.id}
+                    className={`min-h-[64px] rounded-lg border p-2 transition-colors ${
+                      unlocked
+                        ? 'border-accent/35 bg-accent/10'
+                        : 'border-border bg-surface/60 opacity-75'
+                    }`}
+                    title={rewardCopy.description}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`text-caption font-semibold ${unlocked ? 'text-accent-light' : 'text-muted'}`}>
+                        {language === 'en' ? `Level ${reward.level}` : `Nivel ${reward.level}`}
+                      </span>
+                      {unlocked ? <Unlock size={12} className="text-success" /> : <LockKeyhole size={12} className="text-muted" />}
+                    </div>
+                    <p className="mt-1 truncate text-xs font-semibold text-white">{rewardCopy.title}</p>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )
+      })()}
 
       <section className="rounded-xl border border-border bg-surface/50 p-3">
         <p className="mb-2 text-xs uppercase tracking-eyebrow text-muted">{language === 'en' ? 'XP last 7 days' : 'XP últimos 7 días'}</p>

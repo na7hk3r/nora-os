@@ -10,7 +10,7 @@ interface CollapsibleSectionProps {
   icon?: ReactNode
   /** Contador / badge a la derecha del título (ej. "3 errores"). */
   badge?: ReactNode
-  /** Si la sección debe estar abierta por defecto la primera vez. Default: true. */
+  /** Si la sección debe estar abierta por defecto la primera vez. Default: false. */
   defaultOpen?: boolean
   /** Si está vacío/no tiene datos relevantes, podemos mostrar resumen plegado. */
   summary?: ReactNode
@@ -48,7 +48,7 @@ export function CollapsibleSection({
   description,
   icon,
   badge,
-  defaultOpen = true,
+  defaultOpen = false,
   summary,
   className = '',
   children,

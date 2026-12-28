@@ -45,13 +45,13 @@ export function TimeDashboard() {
   const recent = useMemo(() => entries.slice(0, 30), [entries])
 
   return (
-    <div className="w-full space-y-6">
-      <header className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <BrandIcon name="HourGlass" size={44} />
+    <div className="w-full space-y-4">
+      <header className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <BrandIcon name="HourGlass" size={36} />
           <div>
-            <h1 className="text-2xl font-bold">Tiempo</h1>
-            <p className="text-sm text-muted">Time tracking manual y automático desde sesiones de Focus.</p>
+            <h1 className="text-xl font-bold">Tiempo</h1>
+            <p className="text-xs text-muted">Registro manual y automático desde Focus.</p>
           </div>
         </div>
         <Link
@@ -84,10 +84,9 @@ export function TimeDashboard() {
       <section className="space-y-2">
         <h2 className="text-sm font-semibold text-muted uppercase tracking-wider">Entradas recientes</h2>
         {recent.length === 0 && (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-surface/40 py-12 text-center text-muted">
-            <BrandIcon name="HourGlass" size={48} tile={false} className="opacity-40" />
+          <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-surface/40 py-8 text-center text-muted">
+            <BrandIcon name="HourGlass" size={36} tile={false} className="opacity-40" />
             <p className="text-sm">Aún no registraste tiempo.</p>
-            <p className="text-xs">Iniciá una entrada arriba o completá una sesión de Focus.</p>
           </div>
         )}
         <div className="max-h-[420px] divide-y divide-border overflow-y-auto rounded-2xl border border-border bg-surface-light/40">

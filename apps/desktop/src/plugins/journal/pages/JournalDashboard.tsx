@@ -32,13 +32,13 @@ export function JournalDashboard() {
   }, [entries])
 
   return (
-    <div className="space-y-5">
-      <header className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-light/90 p-5 shadow-xl md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-4">
-          <BrandIcon name="BookJournal" size={44} />
+    <div className="space-y-4">
+      <header className="flex flex-col gap-3 rounded-xl border border-border bg-surface-light/90 p-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3">
+          <BrandIcon name="BookJournal" size={36} />
           <div>
             <p className="text-caption uppercase tracking-eyebrow text-muted">Journal</p>
-            <h1 className="text-2xl font-bold text-white">{stats.last30} entradas en 30 días</h1>
+            <h1 className="text-xl font-bold text-white">{stats.last30} entradas en 30 días</h1>
             {stats.moodAvg != null && (
               <p className="text-xs text-muted">Mood promedio: {stats.moodAvg.toFixed(1)}/5</p>
             )}
@@ -50,12 +50,12 @@ export function JournalDashboard() {
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
             aria-label="Cambiar fecha de la entrada"
-            className="rounded-full border border-border bg-surface px-3 py-1.5 text-white outline-hidden focus:border-accent"
+            className="rounded-lg border border-border bg-surface px-3 py-1.5 text-white outline-hidden focus:border-accent"
           />
           <button
             type="button"
             onClick={() => navigate('/journal/history')}
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
           >
             <History size={12} aria-hidden="true" />
             Historial
@@ -68,10 +68,9 @@ export function JournalDashboard() {
       <section aria-labelledby="recent-entries">
         <h2 id="recent-entries" className="mb-2 text-sm font-semibold text-white">Recientes</h2>
         {recentEntries.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-surface/40 py-10 text-center text-muted">
-            <BrandIcon name="BookJournal" size={48} tile={false} className="opacity-40" />
+          <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-surface/40 py-8 text-center text-muted">
+            <BrandIcon name="BookJournal" size={36} tile={false} className="opacity-40" />
             <p className="text-sm">{messages.empty.journalEntries}</p>
-            <p className="text-xs">Empezá escribiendo qué te pasó hoy en el editor de arriba.</p>
           </div>
         ) : (
           <ul className="max-h-[320px] space-y-1 overflow-y-auto pr-1" role="list">

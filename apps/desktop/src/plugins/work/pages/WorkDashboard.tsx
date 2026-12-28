@@ -392,17 +392,17 @@ export function WorkDashboard() {
   }, [currentFocusSession, currentDuration, pomodoroGoalMs, pomodoroGoalMin, isPaused, notifiedSessionId, currentTask])
 
   return (
-    <div className="plugin-shell plugin-shell-work space-y-6">
-      <section className="plugin-panel rounded-2xl p-5 border-l-4 border-l-accent/70 shadow-[inset_1px_0_0_0_rgba(249,115,22,0.18)]">
-        <div className="workspace-pane-flex-col flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex min-w-0 items-start gap-4">
-            <BrandIcon name="LaptopShell" size={40} className="shrink-0 mt-1" />
+    <div className="plugin-shell plugin-shell-work space-y-4">
+      <section className="plugin-panel rounded-xl p-4 border-l-2 border-l-accent/70">
+        <div className="workspace-pane-flex-col flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-start gap-3">
+            <BrandIcon name="LaptopShell" size={32} className="shrink-0 mt-0.5" />
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-[0.24em] text-accent-light flex items-center gap-2"><Sparkles size={12} /> Now Panel</p>
-              <h2 className="mt-2 line-clamp-2 break-words text-2xl font-semibold text-white">
+              <p className="text-micro uppercase tracking-eyebrow text-accent-light flex items-center gap-1.5"><Sparkles size={11} /> Now Panel</p>
+              <h2 className="mt-1 line-clamp-2 break-words text-xl font-semibold text-white">
                 {currentTask?.title ?? (currentFocusSession ? 'Foco libre en curso' : 'Sin foco activo')}
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-muted">
+              <p className="mt-1 max-w-2xl text-xs text-muted">
                 {!currentFocusSession
                   ? 'Elegí una tarea desde el tablero o iniciá una sesión libre para activar el motor de ejecución.'
                   : isPaused

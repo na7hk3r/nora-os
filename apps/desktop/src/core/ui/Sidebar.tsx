@@ -148,6 +148,7 @@ interface ModuleGroupProps {
   orderLocked: boolean
   childrenCollapsed: boolean
   hasActivity: boolean
+  hasActiveChild: boolean
   onToggleChildren: (pluginId: string) => void
 }
 
@@ -177,6 +178,7 @@ function ModuleGroup({
   orderLocked,
   childrenCollapsed,
   hasActivity,
+  hasActiveChild,
   onToggleChildren,
 }: ModuleGroupProps) {
   const { t } = useI18n()
@@ -220,7 +222,7 @@ function ModuleGroup({
         <WorkspaceNavLink
           key={group.parent.id}
           to={group.parent.path}
-          end
+          end={!hasActiveChild}
           className={({ isActive }) =>
             `relative flex min-w-0 flex-1 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
               sidebarCollapsed ? 'justify-center' : ''
@@ -268,6 +270,7 @@ interface SidebarProps {
 
 export function Sidebar({ drawerOpen = false }: SidebarProps) {
   const { t, language } = useI18n()
+  const location = useLocation()
   const sidebarCollapsed = useCoreStore((s) => s.settings.sidebarCollapsed)
   const updateSettings = useCoreStore((s) => s.updateSettings)
   const profileName = useCoreStore((s) => s.profile.name)
@@ -309,6 +312,15 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
     () => groupPluginNavItems(navItems, sidebarNavState.moduleOrder),
     [navItems, sidebarNavState.moduleOrder],
   )
+  const currentPath = normalizeWorkspacePath(location.pathname)
+  const activeChildPluginId = useMemo(() => {
+    for (const group of navGroups) {
+      if (group.children.some((child) => isWorkspacePathActive(currentPath, child.path))) {
+        return group.parent.pluginId
+      }
+    }
+    return null
+  }, [currentPath, navGroups])
   const canReorderModules = canReorderSidebarModules(navGroups.length)
   const effectiveOrderLocked = sidebarNavState.moduleOrderLocked || !canReorderModules
   const sensors = useSensors(
@@ -335,12 +347,14 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
 
         const list = rows as { value: string }[]
         const raw = list[0]?.value
-        const parsed = raw ? JSON.parse(raw) as Partial<SidebarNavState> : DEFAULT_SIDEBAR_NAV_STATE
-        setSidebarNavState((prev) => sanitizeSidebarNavState({ ...prev, ...parsed }, modulePluginIds))
+        const parsed = raw ? JSON.parse(raw) as Partial<SidebarNavState> : undefined
+        setSidebarNavState((prev) =>
+          sanitizeSidebarNavState(parsed ? { ...prev, ...parsed } : undefined, modulePluginIds),
+        )
       })
       .catch(() => {
         if (!cancelled) {
-          setSidebarNavState((prev) => sanitizeSidebarNavState(prev, modulePluginIds))
+          setSidebarNavState(sanitizeSidebarNavState(undefined, modulePluginIds))
         }
       })
       .finally(() => {
@@ -367,6 +381,19 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
       [SIDEBAR_NAV_SETTINGS_KEY, JSON.stringify(sidebarNavState)],
     )
   }, [sidebarNavLoaded, sidebarNavState])
+
+  // Al entrar a una subpágina de un módulo, expandir ese módulo (el resto
+  // queda colapsado para no saturar la navegación).
+  useEffect(() => {
+    if (!sidebarNavLoaded || !activeChildPluginId) return
+    setSidebarNavState((prev) => {
+      if (!prev.collapsedPluginIds.includes(activeChildPluginId)) return prev
+      return {
+        ...prev,
+        collapsedPluginIds: prev.collapsedPluginIds.filter((id) => id !== activeChildPluginId),
+      }
+    })
+  }, [activeChildPluginId, sidebarNavLoaded])
 
   const toggleCollapse = () => {
     updateSettings({ sidebarCollapsed: !sidebarCollapsed })
@@ -447,7 +474,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
       </div>
 
       {/* Nav */}
-      <nav aria-label="Secciones de la app" className="flex-1 space-y-1 overflow-y-auto px-2 py-3">
+      <nav aria-label="Secciones de la app" className="flex min-h-0 flex-1 flex-col space-y-1 overflow-y-auto px-2 py-3">
         {/* Grupo: Principal */}
         {!sidebarCollapsed && (
           <p className="px-3 pb-1 text-micro uppercase tracking-eyebrow text-muted">{t.sidebar.main}</p>
@@ -498,8 +525,12 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
                       group={group}
                       sidebarCollapsed={sidebarCollapsed}
                       orderLocked={effectiveOrderLocked}
-                      childrenCollapsed={sidebarNavState.collapsedPluginIds.includes(group.parent.pluginId)}
+                      childrenCollapsed={
+                        !sidebarNavLoaded ||
+                        sidebarNavState.collapsedPluginIds.includes(group.parent.pluginId)
+                      }
                       hasActivity={hasPluginActivityToday(group.parent.pluginId)}
+                      hasActiveChild={activeChildPluginId === group.parent.pluginId}
                       onToggleChildren={togglePluginChildren}
                     />
                   ))}
@@ -564,7 +595,7 @@ export function Sidebar({ drawerOpen = false }: SidebarProps) {
       )}
 
       {/* Footer */}
-      <div className="p-2 pt-9 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-center text-xs text-muted">
+      <div className="shrink-0 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] text-center text-xs text-muted">
         {sidebarCollapsed ? (
           <FeedbackLauncher collapsed />
         ) : (

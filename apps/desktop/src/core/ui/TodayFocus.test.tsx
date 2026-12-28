@@ -79,6 +79,7 @@ describe('TodayFocus mission sweeping', () => {
       sweptMissionIds: [],
       sweptMissionsDate: undefined,
     })
+    window.localStorage.setItem('dashboard:todayFocusCollapsed:v1', '0')
 
     renderTodayFocus()
 

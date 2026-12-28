@@ -65,8 +65,10 @@ const DIFFICULTY_STYLE: Record<Difficulty, string> = {
 }
 
 function getInitialCollapsed(): boolean {
-  if (typeof window === 'undefined') return false
-  return window.localStorage.getItem(COLLAPSED_KEY) === '1'
+  if (typeof window === 'undefined') return true
+  // Colapsado por defecto: el resumen denso muestra el foco principal sin
+  // el muro de tarjetas y misiones. La preferencia explícita ('0') lo expande.
+  return window.localStorage.getItem(COLLAPSED_KEY) !== '0'
 }
 
 function setPersistedCollapsed(value: boolean): void {
@@ -238,7 +240,7 @@ export function TodayFocus() {
   }
 
   return (
-    <section className={`min-w-0 rounded-2xl border border-border bg-surface-light/90 shadow-lg ${collapsed ? 'p-4' : 'p-5'}`}>
+    <section className={`min-w-0 rounded-xl border border-border bg-surface-light/90 ${collapsed ? 'p-3' : 'p-4'}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface">

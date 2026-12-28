@@ -21,17 +21,17 @@ export function KnowledgeDashboard() {
   }, [resources, flashcards])
 
   return (
-    <div className="space-y-5">
-      <header className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-light/90 p-5 shadow-xl md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-4">
-          <BrandIcon name="TomeIdea" size={44} />
+    <div className="space-y-4">
+      <header className="flex flex-col gap-3 rounded-xl border border-border bg-surface-light/90 p-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3">
+          <BrandIcon name="TomeIdea" size={36} />
           <div>
             <p className="text-caption uppercase tracking-eyebrow text-muted">Conocimiento</p>
-            <h1 className="text-2xl font-bold text-white">
+            <h1 className="text-xl font-bold text-white">
               {summary.inProgress.length} en progreso · {summary.due.length} para repasar
             </h1>
             <p className="text-xs text-muted">
-              {summary.finished.length} recursos terminados · {summary.mastered} flashcards dominadas
+              {summary.finished.length} terminados · {summary.mastered} dominadas
             </p>
           </div>
         </div>
@@ -39,7 +39,7 @@ export function KnowledgeDashboard() {
           <button
             type="button"
             onClick={() => navigate('/knowledge/resources')}
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
           >
             <Library size={12} aria-hidden="true" />
             Biblioteca
@@ -47,7 +47,7 @@ export function KnowledgeDashboard() {
           <button
             type="button"
             onClick={() => navigate('/knowledge/highlights')}
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
           >
             <Highlighter size={12} aria-hidden="true" />
             Highlights ({highlights.length})
@@ -55,7 +55,7 @@ export function KnowledgeDashboard() {
           <button
             type="button"
             onClick={() => navigate('/knowledge/review')}
-            className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-white hover:border-accent/70"
+            className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-white hover:border-accent/70"
           >
             <Brain size={12} aria-hidden="true" />
             Repasar ({summary.due.length})
@@ -66,8 +66,8 @@ export function KnowledgeDashboard() {
       <section>
         <h2 className="mb-2 text-sm font-medium text-muted">En progreso</h2>
         {summary.inProgress.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-surface/40 py-10 text-center text-muted">
-            <BrandIcon name="TomeIdea" size={48} tile={false} className="opacity-40" />
+          <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-surface/40 py-8 text-center text-muted">
+            <BrandIcon name="TomeIdea" size={36} tile={false} className="opacity-40" />
             <p className="text-sm">No tenés nada en progreso.</p>
             <p className="text-xs">Empezá un recurso desde la biblioteca.</p>
           </div>

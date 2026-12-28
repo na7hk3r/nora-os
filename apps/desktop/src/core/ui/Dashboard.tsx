@@ -619,7 +619,7 @@ export function Dashboard() {
   }, [activityCollapsed, collapsedModules, expandedModuleId, layoutLoaded, tileOrder])
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {!progressNoticeDismissed && (
         <div className="flex items-start gap-3 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm">
           <TrendingUp size={16} className="mt-0.5 shrink-0 text-accent-light" />
@@ -703,7 +703,7 @@ export function Dashboard() {
               items={dashboardTiles.map((tile) => tile.id)}
               strategy={rectSortingStrategy}
             >
-              <div className="dashboard-grid gap-4">
+              <div className="dashboard-grid gap-3">
                 {dashboardTiles.map((tile) => (
                   <SortableDashboardTile
                     key={tile.id}

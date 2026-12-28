@@ -445,38 +445,26 @@ export function ControlCenter() {
   const hasActivePluginSettings = isFitnessActive || isWorkActive || isFinanceActive
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-2xl bg-surface-light/90 p-6">
-        {/* Decoración de marca */}
-        <BrandIcon
-          name="Tools"
-          size={180}
-          tile={false}
-          className="pointer-events-none absolute -right-8 -bottom-10 select-none opacity-15"
-        />
-        <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <section className="relative overflow-hidden rounded-xl border border-border bg-surface-light/90 p-4">
+        <div className="relative flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
-            <p className="text-xs uppercase tracking-eyebrow text-muted">{t.control.eyebrow}</p>
-            <h1 className="mt-2 flex items-center gap-3 text-display font-semibold text-white">
+            <p className="text-caption uppercase tracking-eyebrow text-muted">{t.control.eyebrow}</p>
+            <h1 className="mt-1 flex items-center gap-2 text-xl font-semibold text-white">
               {t.control.title}
               <AuditHeaderBadge />
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-muted">
-              {t.control.description}
-            </p>
+            <p className="mt-1 max-w-2xl text-caption text-muted">{t.control.description}</p>
           </div>
           <NoraLogoMark
-            size={56}
-            glow
-            className="shrink-0 self-start rounded-md border border-border/80 bg-surface p-2"
+            size={40}
+            className="hidden shrink-0 self-start rounded-md border border-border/80 bg-surface p-1.5 md:block"
           />
         </div>
-        <div className="mt-4 flex items-center gap-3 rounded-xl border border-border/80 bg-surface px-4 py-2">
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent/15">
-            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent" aria-hidden="true" />
-          </span>
-          <p className="text-xs text-muted">{t.control.monitoring}</p>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent" aria-hidden="true" />
+          <p className="text-caption text-muted">{t.control.monitoring}</p>
         </div>
       </section>
 
@@ -510,31 +498,31 @@ export function ControlCenter() {
       </nav>
 
       {/* KPIs */}
-      <section className="workspace-auto-grid-sm gap-4">
-        <article className="flex items-center gap-4 rounded-2xl bg-surface-light/80 p-5">
-          <BrandIcon name="Chip" size={40} />
+      <section className="workspace-auto-grid-sm gap-3">
+        <article className="flex items-center gap-3 rounded-xl border border-border bg-surface-light/80 p-3">
+          <BrandIcon name="Chip" size={28} />
           <div className="min-w-0">
-            <p className="truncate text-xs uppercase tracking-label text-muted">{t.control.kpis.activeModules}</p>
-            <p className="mt-1 text-display font-semibold">{activePlugins}</p>
-            <p className="mt-0.5 truncate text-sm text-muted">{t.control.kpis.registered(plugins.length)}</p>
+            <p className="truncate text-caption uppercase tracking-label text-muted">{t.control.kpis.activeModules}</p>
+            <p className="text-lg font-semibold tabular-nums">{activePlugins}</p>
+            <p className="truncate text-caption text-muted">{t.control.kpis.registered(plugins.length)}</p>
           </div>
         </article>
-        <article className="flex items-center gap-4 rounded-2xl bg-surface-light/80 p-5">
-          <BrandIcon name="Cards" size={40} />
+        <article className="flex items-center gap-3 rounded-xl border border-border bg-surface-light/80 p-3">
+          <BrandIcon name="Cards" size={28} />
           <div className="min-w-0">
-            <p className="truncate text-xs uppercase tracking-label text-muted">{t.control.kpis.dashboardWidgets}</p>
-            <p className="mt-1 text-display font-semibold">{metrics.widgets}</p>
-            <p className="mt-0.5 truncate text-sm text-muted">{t.control.kpis.connectedReady}</p>
+            <p className="truncate text-caption uppercase tracking-label text-muted">{t.control.kpis.dashboardWidgets}</p>
+            <p className="text-lg font-semibold tabular-nums">{metrics.widgets}</p>
+            <p className="truncate text-caption text-muted">{t.control.kpis.connectedReady}</p>
           </div>
         </article>
-        <article className="flex items-center gap-4 rounded-2xl bg-surface-light/80 p-5">
-          <BrandIcon name="TomeAtlas" size={40} />
+        <article className="flex items-center gap-3 rounded-xl border border-border bg-surface-light/80 p-3">
+          <BrandIcon name="TomeAtlas" size={28} />
           <div className="min-w-0">
-            <p className="truncate text-xs uppercase tracking-label text-muted">
+            <p className="truncate text-caption uppercase tracking-label text-muted">
               {language === 'en' ? 'Operation routes' : 'Rutas de operacion'}
             </p>
-            <p className="mt-1 text-display font-semibold">{metrics.pages}</p>
-            <p className="mt-0.5 truncate text-sm text-muted">
+            <p className="text-lg font-semibold tabular-nums">{metrics.pages}</p>
+            <p className="truncate text-caption text-muted">
               {language === 'en'
                 ? `${metrics.navItems} nav entries`
                 : `${metrics.navItems} entradas de nav`}

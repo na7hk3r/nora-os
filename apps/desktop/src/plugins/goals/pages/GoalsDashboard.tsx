@@ -50,18 +50,18 @@ export function GoalsDashboard() {
   }, [visible, keyResults])
 
   return (
-    <div className="space-y-5">
-      <header className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-light/90 p-5 shadow-xl md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-4">
-          <BrandIcon name="TreasureMap" size={44} />
+    <div className="space-y-4">
+      <header className="flex flex-col gap-3 rounded-xl border border-border bg-surface-light/90 p-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3">
+          <BrandIcon name="TreasureMap" size={36} />
           <div>
             <p className="text-caption uppercase tracking-eyebrow text-muted">Objetivos / OKRs</p>
-            <h1 className="text-2xl font-bold text-white">
+            <h1 className="text-xl font-bold text-white">
               {overall.total === 0 ? '—' : `${overall.avg}%`}
             </h1>
             <p className="text-xs text-muted">
               {overall.total === 0
-                ? 'Definí tu primer objetivo del trimestre'
+                ? 'Sin objetivos activos'
                 : `Avance promedio · ${overall.total} objetivo${overall.total === 1 ? '' : 's'}`}
             </p>
           </div>
@@ -95,10 +95,9 @@ export function GoalsDashboard() {
       {showAdd && <NewGoalForm onCreated={() => setShowAdd(false)} />}
 
       {visible.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-surface/40 py-12 text-center text-muted">
-          <BrandIcon name="TreasureMap" size={48} tile={false} className="opacity-40" />
+        <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-surface/40 py-8 text-center text-muted">
+          <BrandIcon name="TreasureMap" size={36} tile={false} className="opacity-40" />
           <p className="text-sm">Sin objetivos en este filtro.</p>
-          <p className="text-xs">Definí tu primer objetivo del trimestre con “Nuevo objetivo”.</p>
         </div>
       ) : (
         <ul className="max-h-[560px] space-y-3 overflow-y-auto pr-1" role="list" aria-label="Lista de objetivos">

@@ -204,7 +204,7 @@ export function AccountsManager() {
 
       {visible.length === 0 ? (
         <p className="rounded-lg border border-dashed border-border bg-surface/40 px-3 py-4 text-center text-xs text-muted">
-          Sin cuentas. Crea la primera para arrancar.
+          Sin cuentas. Creá la primera para arrancar.
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">

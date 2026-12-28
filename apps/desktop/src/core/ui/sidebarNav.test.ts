@@ -46,6 +46,20 @@ describe('sidebarNav helpers', () => {
     })
   })
 
+  it('collapses every module children by default when there is no persisted state', () => {
+    expect(sanitizeSidebarNavState(undefined, ['fitness', 'work', 'finance']).collapsedPluginIds).toEqual([
+      'fitness',
+      'work',
+      'finance',
+    ])
+  })
+
+  it('preserves an explicit empty collapsed list from persisted state', () => {
+    expect(
+      sanitizeSidebarNavState({ collapsedPluginIds: [] }, ['fitness', 'work']).collapsedPluginIds,
+    ).toEqual([])
+  })
+
   it('only allows module reorder controls when two or more modules exist', () => {
     expect(canReorderSidebarModules(0)).toBe(false)
     expect(canReorderSidebarModules(1)).toBe(false)

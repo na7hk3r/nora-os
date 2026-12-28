@@ -70,7 +70,7 @@ export function QuickActionsBar() {
             if (action.emit) eventBus.emit(action.emit, {})
             navigate(action.path)
           }}
-          className={`flex items-center gap-2 rounded-xl border border-border bg-surface-light/60 px-4 py-2 text-sm text-muted transition-all duration-150 ${action.color} hover:bg-surface-lighter hover:shadow-md`}
+          className={`flex items-center gap-1.5 rounded-lg border border-border bg-surface-light/60 px-3 py-1.5 text-xs text-muted transition-colors duration-150 ${action.color} hover:bg-surface-lighter`}
         >
           {action.icon}
           {action.label}

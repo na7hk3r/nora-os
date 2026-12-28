@@ -31,16 +31,16 @@ export function HabitsDashboard() {
 
   return (
     <div className="space-y-5">
-      <header className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-light/90 p-5 shadow-xl md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-4">
-          <BrandIcon name="Fire" size={44} />
+      <header className="flex flex-col gap-3 rounded-xl border border-border bg-surface-light/90 p-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3">
+          <BrandIcon name="Fire" size={36} />
           <div>
             <p className="text-caption uppercase tracking-eyebrow text-muted">Hábitos</p>
-            <h1 className="text-2xl font-bold text-white">
-              {active.length === 0 ? '—' : `${overall.completed}/${overall.total}`}
+            <h1 className="text-xl font-bold text-white">
+              {active.length === 0 ? 'Sin hábitos activos' : `${overall.completed}/${overall.total}`}
             </h1>
             <p className="text-xs text-muted">
-              {active.length === 0 ? messages.empty.habitsAll : 'Cumplidos en el período actual'}
+              {active.length === 0 ? 'Seguimiento diario' : 'Cumplidos en el período actual'}
             </p>
           </div>
         </div>
@@ -48,7 +48,7 @@ export function HabitsDashboard() {
           <button
             type="button"
             onClick={() => setShowAdd((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-accent bg-accent/15 px-3 py-1.5 font-medium text-accent-light hover:bg-accent/25"
           >
             <Repeat size={12} aria-hidden="true" />
             {showAdd ? 'Cerrar' : 'Nuevo hábito'}
@@ -56,7 +56,7 @@ export function HabitsDashboard() {
           <button
             type="button"
             onClick={() => navigate('/habits/history')}
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
           >
             <History size={12} aria-hidden="true" />
             Historial
@@ -64,7 +64,7 @@ export function HabitsDashboard() {
           <button
             type="button"
             onClick={() => navigate('/habits/manage')}
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-white hover:border-accent/50"
           >
             <Settings size={12} aria-hidden="true" />
             Administrar
@@ -75,8 +75,8 @@ export function HabitsDashboard() {
       {showAdd && <HabitQuickAdd onCreated={() => setShowAdd(false)} />}
 
       {active.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-surface/40 py-12 text-center text-muted">
-          <BrandIcon name="Fire" size={48} tile={false} className="opacity-40" />
+        <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-surface/40 py-8 text-center text-muted">
+          <BrandIcon name="Fire" size={36} tile={false} className="opacity-40" />
           <p className="text-sm">{messages.empty.habitsAll}</p>
           <p className="text-xs">Tocá “Nuevo hábito” para arrancar tu primera racha.</p>
         </div>

@@ -78,7 +78,7 @@ export function sanitizeSidebarNavState(
     : []
   const collapsedPluginIds = Array.isArray(state?.collapsedPluginIds)
     ? state.collapsedPluginIds.filter((id): id is string => typeof id === 'string' && collapsedPluginIdSet.has(id))
-    : []
+    : [...moduleIds]
 
   return {
     moduleOrder: [...order, ...moduleIds.filter((id) => !order.includes(id))],

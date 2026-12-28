@@ -114,13 +114,13 @@ export function FinanceDashboard() {
   const conversionHint = stats.missingBase > 0 ? `${stats.missingBase} mov. sin tasa manual` : undefined
 
   return (
-    <div className="space-y-5">
-      <header className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-light/90 p-5 shadow-xl md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-4">
-          <BrandIcon name="TreasureChest" size={44} />
+    <div className="space-y-4">
+      <header className="flex flex-col gap-3 rounded-xl border border-border bg-surface-light/90 p-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3">
+          <BrandIcon name="TreasureChest" size={36} />
           <div>
             <p className="text-caption uppercase tracking-eyebrow text-muted">Finanzas</p>
-            <h1 className="text-2xl font-bold text-white">{formatCents(stats.primaryBalance, stats.primaryCurrency)}</h1>
+            <h1 className="text-xl font-bold text-white">{formatCents(stats.primaryBalance, stats.primaryCurrency)}</h1>
             <p className="text-xs text-muted">
               {accounts.length} {accounts.length === 1 ? 'cuenta' : 'cuentas'} - {formatCurrencyTotals(stats.balancesByCurrency, { compact: true })}
             </p>
@@ -135,7 +135,8 @@ export function FinanceDashboard() {
         </div>
       </header>
 
-      <section className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-3">
+      {accounts.length > 0 && (
+        <section className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-3">
         <Kpi
           label={`Ingresos del mes (${settings.defaultCurrency})`}
           value={formatCents(stats.incomeBase, settings.defaultCurrency, { compact: true })}
@@ -157,12 +158,14 @@ export function FinanceDashboard() {
           icon={<Banknote size={14} />}
           hint={conversionHint}
         />
-      </section>
+        </section>
+      )}
 
-      <QuickAddTransaction />
+      {accounts.length > 0 && <QuickAddTransaction />}
 
       <AccountsManager />
 
+      {accounts.length > 0 && (
       <section className="flex max-h-[520px] min-h-[360px] flex-col rounded-2xl border border-border bg-surface-light/90 p-5 shadow-xl">
         <header className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-white">Movimientos del mes</h2>
@@ -208,6 +211,7 @@ export function FinanceDashboard() {
           ))}
         </div>
       </section>
+      )}
     </div>
   )
 }
