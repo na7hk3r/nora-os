@@ -1,5 +1,35 @@
 # Changelog - Nora OS
 
+## [1.22.0] - 2026-12-29
+
+### UI y diseño nativo Omarchy
+
+- Migración a Tailwind CSS v4 con tokens semánticos por tema en desktop, web y
+  landing.
+- Estética Omarchy Greek Noir: paleta, tipografía monoespaciada y superficies
+  planas; restyle minimalista del shell con menos bordes/sombras y densidad
+  compacta.
+- Lenguaje nativo del shell Quattro: estados hover/focus/seleccionado, marcos
+  de 3px, scrims opacos, chrome recto y tipografía compacta en sidebar,
+  command palette, diálogos y notificaciones.
+- Pasada de claridad y orientación: dashboard, plugins y páginas con menos
+  sobrecarga de información.
+- Baldosas BrandIcon oscuras integradas al fondo por tema y guía visual para
+  instalar la PWA desde la app.
+
+### Web y PWA
+
+- Opción "Instalar app" en escritorio y web con detección de instalación y
+  guía paso a paso.
+- Corrección de inicialización en el build de producción de la web y `npm ci`
+  reproducible; manifest y metadata de la PWA actualizados.
+
+### Calidad y dependencias
+
+- Vite 8, Vitest 5 y `@vitest/coverage-v8` 5.0.4 alineados; peer
+  `@testing-library/dom` restaurado en desktop, web y landing.
+- Umbral global de cobertura de branches ajustado a 30.
+
 ## [1.21.0] - 2026-09-16
 
 ### Plugin Work (Desktop y Web)
